@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TGVVK — Telangana Vidya Vikasa Kranthi</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+<style>
+/* ═══════════════════════════════════════════════════
+   TGVVK v4 — Apple Design Language
+   ─ SF Pro Display typography
+   ─ True Apple light/dark adaptive palette
+   ─ Frosted glass surfaces (backdrop-filter)
+   ─ Refined spacing, hairline borders, subtle shadows
+   ═══════════════════════════════════════════════════ */
+:root {
+  /* Apple system colors */
+  --bg:      #F2F2F7;
+  --bg2:     #FFFFFF;
+  --bg3:     #F2F2F7;
+  --bg4:     #E5E5EA;
+  --bg5:     #D1D1D6;
+
+  --tx:      #1C1C1E;
+  --tx2:     #48484A;
+  --tx3:     #8E8E93;
+  --tx4:     #AEAEB2;
+
+  /* Apple accent — Telangana saffron/teal blend */
+  --accent:  #FF6B00;
+  --accent2: #FF9500;
+  --accentD: rgba(255,107,0,0.10);
+
+  --blue:    #007AFF;
+  --blueD:   rgba(0,122,255,0.10);
+  --green:   #34C759;
+  --greenD:  rgba(52,199,89,0.10);
+  --red:     #FF3B30;
+  --redD:    rgba(255,59,48,0.10);
+  --yellow:  #FF9500;
+  --yellowD: rgba(255,149,0,0.10);
+  --purple:  #AF52DE;
+  --purpleD: rgba(175,82,222,0.10);
+  --teal:    #5AC8FA;
+  --tealD:   rgba(90,200,250,0.10);
+
+  --bdr:     rgba(0,0,0,0.06);
+  --bdr2:    rgba(0,0,0,0.12);
+
+  --r:       12px;
+  --r2:      16px;
+  --r3:      20px;
+  --sh:      0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  --sh2:     0 2px 8px rgba(0,0,0,0.10), 0 16px 40px rgba(0,0,0,0.08);
+
+  --ff: -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+  --ffm: 'SF Mono', 'Fira Mono', Menlo, monospace;
+  --fft: 'Noto Sans Telugu', sans-serif;
+
+  --sidebar: 220px;
+  --topbar:  52px;
+}
+
+/* ── Reset ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: var(--ff); background: var(--bg); color: var(--tx); font-size: 14px; overflow: hidden; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg5); border-radius: 3px; }
+
+/* ── Config Banner ─────────────────────────────── */
+#configBanner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 99999;
+  background: linear-gradient(135deg, rgba(255,149,0,0.97), rgba(255,107,0,0.97));
+  backdrop-filter: blur(20px);
+  padding: 11px 24px; display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 2px 12px rgba(255,107,0,0.3);
+}
+#configBanner p { font-size: 13px; font-weight: 500; color: white; flex: 1; }
+#configBanner input {
+  padding: 7px 12px; border-radius: 8px; border: none;
+  font-size: 12px; font-family: var(--ffm); width: 280px;
+  background: rgba(255,255,255,0.25); color: white;
+}
+#configBanner input::placeholder { color: rgba(255,255,255,0.6); }
+#configBanner input:focus { outline: none; background: rgba(255,255,255,0.35); }
+#configBanner button {
+  padding: 7px 16px; background: white; border: none;
+  border-radius: 8px; font-size: 12px; font-weight: 600;
+  cursor: pointer; color: var(--accent); transition: opacity .2s;
+}
+#configBanner button:hover { opacity: .85; }
+#configBanner .btn-demo {
+  background: transparent; color: white;
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* ── Login ─────────────────────────────────────── */
+#loginScreen {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 10%, rgba(255,107,0,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 85%, rgba(0,122,255,0.05) 0%, transparent 60%),
+    var(--bg);
+}
+.lc {
+  width: 420px;
+  background: var(--bg2);
+  border: 1px solid var(--bdr);
+  border-radius: 24px;
+  padding: 44px 40px;
+  box-shadow: var(--sh2);
+}
+.llogo { display: flex; align-items: center; gap: 14px; margin-bottom: 36px; }
+.lem {
+  width: 56px; height: 56px;
+  background: linear-gradient(145deg, var(--accent), #CC4400);
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fft); font-size: 26px; font-weight: 700; color: white;
+  box-shadow: 0 8px 24px rgba(255,107,0,0.3);
+  flex-shrink: 0;
+}
+.ltitle { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
+.lsub { font-size: 11px; color: var(--tx3); letter-spacing: .3px; margin-top: 2px; }
+.lc h2 { font-size: 22px; font-weight: 700; letter-spacing: -.4px; margin-bottom: 4px; }
+.ldesc { color: var(--tx3); font-size: 13px; margin-bottom: 24px; font-weight: 400; }
+.lerr {
+  background: var(--redD); border: 1px solid rgba(255,59,48,.2);
+  border-radius: 10px; padding: 10px 14px; color: var(--red);
+  font-size: 13px; margin-bottom: 14px; display: none;
+}
+.lf { margin-bottom: 14px; }
+.lf label { display: block; font-size: 12px; color: var(--tx3); font-weight: 500; margin-bottom: 6px; }
+.lf input {
+  width: 100%; padding: 11px 14px;
+  background: var(--bg3); border: 1px solid var(--bdr2);
+  border-radius: 10px; color: var(--tx);
+  font-size: 14px; font-family: var(--ff);
+  transition: all .2s;
+}
+.lf input:focus { outline: none; border-color: var(--accent); background: var(--bg2); box-shadow: 0 0 0 3px var(--accentD); }
+.lbtn {
+  width: 100%; padding: 13px;
+  background: linear-gradient(135deg, var(--accent), #CC4400);
+  border: none; border-radius: 12px; color: white;
+  font-size: 15px; font-weight: 600; font-family: var(--ff);
+  cursor: pointer; transition: all .2s; margin-top: 6px;
+  box-shadow: 0 4px 16px rgba(255,107,0,0.3);
+}
+.lbtn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(255,107,0,0.4); }
+.lbtn:active { transform: translateY(0); }
+.lbtn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.ldemo { margin-top: 20px; padding: 14px; background: var(--bg3); border-radius: 12px; border: 1px solid var(--bdr); }
+.ldemo-hd { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ldemo-hd p { font-size: 11px; color: var(--tx3); font-weight: 600; text-transform: uppercase; letter-spacing: .8px; }
+.demo-mode-btn {
+  padding: 4px 12px; background: var(--accent); border: none; border-radius: 20px;
+  color: white; font-size: 11px; font-weight: 600; cursor: pointer; transition: opacity .2s;
+}
+.demo-mode-btn:hover { opacity: .85; }
+.dc { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 12px; cursor: pointer; padding: 4px 0; }
+.dc:hover .dv { color: var(--tx); }
+.dr { color: var(--accent); font-weight: 600; }
+.dv { font-family: var(--ffm); color: var(--tx3); font-size: 11px; }
+.lapi-note { margin-top: 12px; font-size: 11px; color: var(--tx3); text-align: center; }
+.demo-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 12px; background: var(--greenD); border: 1px solid rgba(52,199,89,.2);
+  border-radius: 20px; color: var(--green); font-size: 12px; font-weight: 600;
+  margin-bottom: 12px;
+}
+
+/* ── App Shell ─────────────────────────────────── */
+#app { display: none; height: 100vh; flex-direction: column; }
+
+/* ── Topbar ────────────────────────────────────── */
+.topbar {
+  height: var(--topbar);
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: saturate(200%) blur(20px);
+  -webkit-backdrop-filter: saturate(200%) blur(20px);
+  border-bottom: 1px solid var(--bdr);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px;
+  flex-shrink: 0; z-index: 100;
+  position: sticky; top: 0;
+}
+.tbl { display: flex; align-items: center; gap: 10px; }
+.tem {
+  width: 32px; height: 32px;
+  background: linear-gradient(145deg, var(--accent), #CC4400);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fft); font-size: 14px; font-weight: 700; color: white;
+}
+.tnm { font-size: 15px; font-weight: 700; letter-spacing: -.3px; }
+.tnm span { color: var(--accent); }
+.tsp { flex: 1; }
+.rpill {
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .6px;
+}
+.ra { background: var(--accentD); color: var(--accent); }
+.rt { background: var(--greenD); color: var(--green); }
+.rd { background: var(--blueD); color: var(--blue); }
+.rs { background: var(--yellowD); color: var(--yellow); }
+.rp { background: var(--purpleD); color: var(--purple); }
+.tuser { color: var(--tx3); font-size: 13px; }
+.tbtn {
+  padding: 6px 14px;
+  background: var(--bg3); border: 1px solid var(--bdr2);
+  border-radius: 8px; color: var(--tx3);
+  font-size: 12px; cursor: pointer; font-family: var(--ff); transition: all .2s;
+}
+.tbtn:hover { background: var(--red); border-color: transparent; color: white; }
+.tok-info {
+  font-family: var(--ffm); font-size: 10px; color: var(--tx3);
+  padding: 4px 9px; background: var(--bg3); border-radius: 6px;
+  border: 1px solid var(--bdr);
+}
+.demo-bar-tag {
+  padding: 3px 10px; background: var(--greenD); border: 1px solid rgba(52,199,89,.25);
+  border-radius: 20px; font-size: 10px; font-weight: 600; color: var(--green);
+}
+
+/* ── Sidebar ───────────────────────────────────── */
+.main { display: flex; flex: 1; overflow: hidden; }
+.sidebar {
+  width: var(--sidebar);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-right: 1px solid var(--bdr);
+  padding: 12px 0; flex-shrink: 0; overflow-y: auto;
+}
+.sg { padding: 0 10px; margin-bottom: 20px; }
+.sglbl {
+  font-size: 10px; color: var(--tx3); font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 0 8px; margin-bottom: 4px;
+}
+.ni {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border-radius: 10px; cursor: pointer;
+  color: var(--tx2); font-size: 13px; font-weight: 400;
+  transition: all .15s; margin-bottom: 1px;
+}
+.ni:hover { background: var(--bg3); color: var(--tx); }
+.ni.active { background: var(--accentD); color: var(--accent); font-weight: 600; }
+.ni .ic { font-size: 14px; width: 20px; text-align: center; flex-shrink: 0; }
+.nbadge {
+  margin-left: auto;
+  background: var(--red); color: white;
+  border-radius: 10px; padding: 1px 7px;
+  font-size: 10px; font-weight: 700;
+  min-width: 18px; text-align: center;
+}
+
+/* ── Content Area ──────────────────────────────── */
+.content { flex: 1; overflow-y: auto; padding: 28px 28px; background: var(--bg); }
+.ph { margin-bottom: 22px; }
+.ph h1 { font-size: 24px; font-weight: 700; letter-spacing: -.5px; }
+.ph p { color: var(--tx3); font-size: 13px; margin-top: 3px; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Stat Cards ────────────────────────────────── */
+.sgrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(148px,1fr)); gap: 14px; margin-bottom: 22px; }
+.sc {
+  background: var(--bg2);
+  border: 1px solid var(--bdr);
+  border-radius: var(--r2);
+  padding: 18px;
+  box-shadow: var(--sh);
+  transition: transform .2s;
+  animation: fadeUp .3s ease both;
+}
+.sc:hover { transform: translateY(-2px); box-shadow: var(--sh2); }
+.sc-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+.sclbl { font-size: 11px; color: var(--tx3); font-weight: 500; margin-bottom: 4px; }
+.scval { font-size: 26px; font-weight: 700; letter-spacing: -.8px; line-height: 1; }
+.scsub { font-size: 11px; color: var(--tx3); margin-top: 5px; }
+.sc.re .scval { color: var(--red); }
+.sc.am .scval { color: var(--yellow); }
+.sc.gr .scval { color: var(--green); }
+.sc.or .scval { color: var(--accent); }
+.sc.bl .scval { color: var(--blue); }
+.sc.pu .scval { color: var(--purple); }
+
+/* ── Table ─────────────────────────────────────── */
+.tw { background: var(--bg2); border: 1px solid var(--bdr); border-radius: var(--r2); overflow: hidden; margin-bottom: 20px; box-shadow: var(--sh); }
+.twh { padding: 14px 18px; border-bottom: 1px solid var(--bdr); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.twh h3 { font-size: 14px; font-weight: 600; letter-spacing: -.2px; }
+.tsrch {
+  padding: 7px 12px; background: var(--bg3); border: 1px solid var(--bdr2);
+  border-radius: 8px; color: var(--tx); font-size: 13px; font-family: var(--ff); width: 200px;
+}
+.tsrch:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accentD); }
+table { width: 100%; border-collapse: collapse; }
+th {
+  padding: 10px 18px; text-align: left;
+  font-size: 11px; color: var(--tx3); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .6px;
+  border-bottom: 1px solid var(--bdr); background: var(--bg3);
+}
+td { padding: 11px 18px; border-bottom: 1px solid var(--bdr); font-size: 13px; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: var(--bg3); }
+
+/* ── Badges ────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; padding: 3px 9px;
+  border-radius: 20px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .3px;
+}
+.bH { background: var(--redD); color: var(--red); }
+.bM { background: var(--yellowD); color: var(--yellow); }
+.bL { background: var(--greenD); color: var(--green); }
+.bO { background: var(--redD); color: var(--red); }
+.bR { background: var(--greenD); color: var(--green); }
+.bFRAUD { background: var(--purpleD); color: var(--purple); }
+.bDROP { background: var(--yellowD); color: var(--yellow); }
+.abar { width: 64px; height: 4px; background: var(--bg4); border-radius: 2px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+.abarF { height: 100%; border-radius: 2px; }
+
+/* ── Buttons ───────────────────────────────────── */
+.btn {
+  padding: 8px 16px; border: none; border-radius: 10px;
+  cursor: pointer; font-size: 13px; font-weight: 600;
+  font-family: var(--ff); transition: all .2s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-or { background: var(--accent); color: white; box-shadow: 0 2px 8px rgba(255,107,0,.25); }
+.btn-or:hover:not(:disabled) { background: var(--accent2); transform: translateY(-1px); }
+.btn-gr { background: var(--green); color: white; box-shadow: 0 2px 8px rgba(52,199,89,.25); }
+.btn-gr:hover:not(:disabled) { opacity: .85; transform: translateY(-1px); }
+.btn-re { background: var(--red); color: white; }
+.btn-re:hover:not(:disabled) { opacity: .85; }
+.btn-bl { background: var(--blue); color: white; box-shadow: 0 2px 8px rgba(0,122,255,.25); }
+.btn-bl:hover:not(:disabled) { opacity: .85; transform: translateY(-1px); }
+.btn-pu { background: var(--purple); color: white; }
+.btn-pu:hover:not(:disabled) { opacity: .85; }
+.btn-gh {
+  background: transparent; border: 1px solid var(--bdr2); color: var(--tx2);
+}
+.btn-gh:hover:not(:disabled) { background: var(--bg3); color: var(--tx); }
+.btn-xs { padding: 4px 10px; font-size: 11px; border-radius: 8px; }
+.btn-sm { padding: 7px 13px; font-size: 12px; }
+
+/* ── Cards / Forms ─────────────────────────────── */
+.card { background: var(--bg2); border: 1px solid var(--bdr); border-radius: var(--r2); padding: 20px; margin-bottom: 18px; box-shadow: var(--sh); }
+.card h3 { font-size: 14px; font-weight: 600; margin-bottom: 16px; letter-spacing: -.2px; display: flex; align-items: center; gap: 8px; }
+.frow { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg label { font-size: 11px; color: var(--tx3); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; }
+.fg select, .fg input {
+  padding: 9px 12px; background: var(--bg3); border: 1px solid var(--bdr2);
+  border-radius: 10px; color: var(--tx); font-size: 13px; font-family: var(--ff);
+}
+.fg select:focus, .fg input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accentD); }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 20px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.cchart { background: var(--bg2); border: 1px solid var(--bdr); border-radius: var(--r2); padding: 18px; box-shadow: var(--sh); }
+.cchart h3 { font-size: 12px; font-weight: 600; color: var(--tx2); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 14px; }
+canvas { max-height: 180px; }
+
+/* ── Kids Portal ───────────────────────────────── */
+.kids-wrap { background: linear-gradient(145deg,#0A1628,#0F2040); min-height: calc(100vh - var(--topbar)); padding: 28px; margin: -28px; }
+.kd-head { text-align: center; padding: 24px 0 28px; }
+.kd-title { font-family: var(--ff); font-size: 32px; font-weight: 800; background: linear-gradient(135deg,#FFD700,#FF6B00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -.5px; }
+.kd-sub { font-size: 14px; color: rgba(255,255,255,.4); margin-top: 5px; }
+.kd-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 14px; max-width: 860px; margin: 0 auto 28px; }
+.kd-card { border-radius: 20px; padding: 20px 12px; text-align: center; cursor: pointer; transition: all .25s; }
+.kd-card:hover { transform: translateY(-5px) scale(1.05); }
+.kd-icon { font-size: 38px; display: block; margin-bottom: 8px; }
+.kd-name { font-size: 13px; font-weight: 700; color: white; }
+.kd-sub2 { font-size: 10px; color: rgba(255,255,255,.5); margin-top: 2px; }
+.k1{background:linear-gradient(145deg,#FF6B6B,#C0392B)}.k2{background:linear-gradient(145deg,#FF8C00,#C55A00)}
+.k3{background:linear-gradient(145deg,#4ECDC4,#00786E)}.k4{background:linear-gradient(145deg,#56AB2F,#1B6B00)}
+.k5{background:linear-gradient(145deg,#F857A6,#7B1E5E)}.k6{background:linear-gradient(145deg,#4776E6,#6C3BA8)}
+.xp-section { max-width: 520px; margin: 0 auto; background: rgba(255,255,255,.05); border-radius: 18px; padding: 20px; text-align: center; }
+.xp-val { font-size: 30px; font-weight: 800; color: #FFD700; letter-spacing: -.5px; }
+.xp-bar { height: 8px; background: rgba(255,255,255,.1); border-radius: 4px; overflow: hidden; margin: 10px 20px; }
+.xp-fill { height: 100%; background: linear-gradient(90deg,#FFD700,#FF6B00); border-radius: 4px; transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+
+/* ── Video Modal ───────────────────────────────── */
+.modal-ov { position: fixed; inset: 0; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); z-index: 5000; display: none; align-items: center; justify-content: center; }
+.modal-ov.open { display: flex; }
+.modal-box { background: var(--bg2); border: 1px solid var(--bdr2); border-radius: 20px; width: 90%; max-width: 740px; overflow: hidden; box-shadow: 0 32px 80px rgba(0,0,0,.3); }
+.modal-head { padding: 18px 22px; border-bottom: 1px solid var(--bdr); display: flex; align-items: center; justify-content: space-between; }
+.modal-head h2 { font-size: 16px; font-weight: 700; letter-spacing: -.2px; }
+.modal-close { background: var(--bg3); border: none; color: var(--tx3); font-size: 14px; cursor: pointer; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background .2s; }
+.modal-close:hover { background: var(--bg4); color: var(--tx); }
+.modal-body { padding: 22px; }
+.yt-frame-wrap { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: var(--bg3); }
+.yt-frame-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; border-radius: 12px; }
+.yt-info { padding: 14px 0 0; display: flex; align-items: center; justify-content: space-between; }
+
+/* ── Video Grid ────────────────────────────────── */
+.vid-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 14px; }
+.vcard { background: var(--bg2); border: 1px solid var(--bdr); border-radius: var(--r2); overflow: hidden; cursor: pointer; transition: all .2s; box-shadow: var(--sh); }
+.vcard:hover { transform: translateY(-3px); box-shadow: var(--sh2); border-color: var(--bdr2); }
+.vthumb { height: 112px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-size: 44px; position: relative; overflow: hidden; }
+.vthumb img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.vthumb img.loaded { display: block; }
+.vplay-ov { position: absolute; inset: 0; background: rgba(0,0,0,.3); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .2s; }
+.vcard:hover .vplay-ov { opacity: 1; }
+.vplay-btn { width: 42px; height: 42px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 4px 16px rgba(0,0,0,.3); }
+.vinfo { padding: 12px 14px; }
+.vtitle { font-size: 13px; font-weight: 600; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vsub { font-size: 11px; color: var(--tx3); }
+.vdur { font-size: 11px; color: var(--tx3); margin-top: 3px; }
+
+/* ── WhatsApp ──────────────────────────────────── */
+.wa-wrap { max-width: 480px; }
+.wa-panel { background: var(--bg2); border: 1px solid var(--bdr); border-radius: var(--r2); overflow: hidden; box-shadow: var(--sh); }
+.wa-head { padding: 12px 16px; background: #075E54; display: flex; align-items: center; gap: 10px; }
+.wa-head .wi { font-size: 20px; }
+.wa-head .wt { font-size: 14px; font-weight: 700; color: white; }
+.wa-head .ws { font-size: 10px; color: rgba(255,255,255,.5); }
+.wa-body { padding: 14px; background: #0B1117; min-height: 150px; max-height: 300px; overflow-y: auto; }
+.wa-msg { background: #1F2C34; border-radius: 10px; border-top-left-radius: 3px; padding: 10px 12px; margin-bottom: 10px; max-width: 94%; }
+.wa-from { font-size: 10px; color: #25D366; font-weight: 700; margin-bottom: 3px; }
+.wa-txt { font-size: 12px; color: #DDE3EC; line-height: 1.6; }
+.wa-time { font-size: 9px; color: rgba(255,255,255,.25); margin-top: 5px; text-align: right; }
+.wa-acts { padding: 12px 14px; border-top: 1px solid var(--bdr); display: flex; gap: 8px; flex-wrap: wrap; background: var(--bg2); }
+.wa-done { padding: 7px 14px; background: #25D366; border: none; border-radius: 8px; color: white; font-size: 12px; font-weight: 600; cursor: pointer; font-family: var(--ff); transition: background .2s; }
+.wa-done:hover { background: #1EAE54; }
+.wa-done.done { background: var(--bg3); color: var(--tx3); cursor: default; }
+
+/* ── Agent Panel ───────────────────────────────── */
+.agent-panel { background: var(--bg2); border: 1px solid var(--bdr); border-radius: var(--r2); padding: 20px; margin-bottom: 16px; box-shadow: var(--sh); }
+.agent-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 12px; }
+.agt-k { background: var(--tealD); color: var(--teal); border: 1px solid rgba(90,200,250,.2); }
+.agt-p { background: var(--blueD); color: var(--blue); border: 1px solid rgba(0,122,255,.2); }
+.agent-out { background: var(--bg3); border: 1px solid var(--bdr); border-radius: 10px; padding: 14px; font-size: 12px; color: var(--tx2); line-height: 1.8; min-height: 80px; white-space: pre-wrap; font-family: var(--ffm); }
+.dots { display: flex; align-items: center; gap: 6px; color: var(--tx3); font-size: 12px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: bounce 1.2s infinite; }
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+
+/* ── Subject Bars ──────────────────────────────── */
+.sbrow { margin-bottom: 12px; }
+.sbrH { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+.sbn { color: var(--tx2); font-weight: 500; }
+.sbv { font-weight: 700; }
+.sbtrack { height: 6px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.sbfill { height: 100%; border-radius: 3px; transition: width 1s cubic-bezier(.4,0,.2,1); }
+
+/* ── Prediction ────────────────────────────────── */
+.pred-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 14px; margin-top: 14px; }
+.pred-card { background: var(--bg2); border: 1px solid var(--bdr); border-radius: var(--r2); padding: 18px; text-align: center; box-shadow: var(--sh); }
+.pred-ring { width: 74px; height: 74px; border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; position: relative; }
+.pred-ring::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: var(--bg2); }
+.pred-pct { font-size: 16px; font-weight: 800; position: relative; z-index: 1; }
+.pred-name { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
+.pred-note { font-size: 11px; color: var(--tx3); }
+
+/* ── AI Tutor ──────────────────────────────────── */
+.tutor-msg { margin-bottom: 12px; animation: fadeUp .3s ease; }
+.tutor-you { color: var(--accent); font-weight: 600; font-size: 12px; margin-bottom: 3px; }
+.tutor-ai { color: var(--blue); font-weight: 600; font-size: 12px; margin-bottom: 3px; }
+.tutor-text { font-size: 13px; line-height: 1.7; color: var(--tx2); }
+.tutor-powered { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; background: var(--blueD); border-radius: 20px; font-size: 10px; font-weight: 600; color: var(--blue); margin-top: 4px; }
+
+/* ── Toast ─────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px;
+  padding: 12px 18px; border-radius: 14px;
+  font-size: 13px; font-weight: 500; z-index: 99999;
+  animation: toastIn .3s cubic-bezier(.4,0,.2,1);
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+  max-width: 340px; line-height: 1.5;
+  backdrop-filter: blur(20px);
+}
+.toast.ok { background: var(--green); color: white; }
+.toast.err { background: var(--red); color: white; }
+.toast.info { background: var(--blue); color: white; }
+.toast.warn { background: var(--yellow); color: #1C1C1E; }
+@keyframes toastIn { from { transform: translateY(12px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.loading { display: flex; align-items: center; justify-content: center; padding: 60px; color: var(--tx3); font-size: 13px; gap: 10px; }
+.spin { width: 18px; height: 18px; border: 2px solid var(--bg4); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ────────────────────────────────── */
+@media(max-width:768px) {
+  .sidebar { display: none; }
+  .g2,.g3 { grid-template-columns: 1fr; }
+  .kd-grid { grid-template-columns: repeat(3,1fr); }
+  .content { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Config Banner -->
+<div id="configBanner">
+  <p>⚠️ Set your backend URL to connect (or use Demo Mode with full mock data):</p>
+  <input type="text" id="apiUrlInput" placeholder="https://your-backend.onrender.com"/>
+  <button onclick="setApiUrl()">Connect</button>
+  <button class="btn-demo" onclick="activateDemoMode()">✨ Demo Mode</button>
+</div>
+
+<!-- Video Modal -->
+<div class="modal-ov" id="videoModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="modalTitle">📺 Video Lesson</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="yt-frame-wrap">
+        <iframe id="ytFrame" src="" allowfullscreen allow="autoplay; encrypted-media" title="TGVVK Learning Video"></iframe>
+      </div>
+      <div class="yt-info">
+        <div><div style="font-size:14px;font-weight:600" id="modalVTitle"></div><div style="font-size:12px;color:var(--tx3);margin-top:2px" id="modalVSub"></div></div>
+        <button class="btn btn-gr btn-sm" onclick="markVideoWatched()">✓ Mark Watched (+50 XP)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Login Screen -->
+<div id="loginScreen">
+  <div class="lc">
+    <div class="llogo">
+      <div class="lem">వి</div>
+      <div>
+        <div class="ltitle">TGVVK</div>
+        <div class="lsub">Telangana Vidya Vikasa Kranthi</div>
+      </div>
+    </div>
+    <h2>Welcome back</h2>
+    <p class="ldesc">Student Monitoring & Learning Intelligence Platform</p>
+    <div class="lerr" id="lerr"></div>
+    <div id="demoBadgeLogin" style="display:none" class="demo-badge">✨ Demo Mode Active — no backend needed</div>
+    <div class="lf"><label>Username</label><input type="text" id="lun" value="admin" autocomplete="off"/></div>
+    <div class="lf"><label>Password</label><input type="password" id="lpw" value="admin123"/></div>
+    <button class="lbtn" id="loginBtn" onclick="doLogin()">Sign In</button>
+    <div class="ldemo">
+      <div class="ldemo-hd">
+        <p>Demo Accounts</p>
+        <button class="demo-mode-btn" onclick="activateDemoMode()">✨ Skip Login</button>
+      </div>
+      <div class="dc" onclick="fillLogin('admin','admin123')"><span class="dr">Admin</span><span class="dv">admin / admin123</span></div>
+      <div class="dc" onclick="fillLogin('teacher1','teacher123')"><span class="dr">Teacher</span><span class="dv">teacher1 / teacher123</span></div>
+      <div class="dc" onclick="fillLogin('district1','district123')"><span class="dr">District</span><span class="dv">district1 / district123</span></div>
+      <div class="dc" onclick="fillLogin('ravi','ravi123')"><span class="dr">Student Cl.2</span><span class="dv">ravi / ravi123</span></div>
+      <div class="dc" onclick="fillLogin('arjun','arjun123')"><span class="dr">Student Cl.8</span><span class="dv">arjun / arjun123</span></div>
+    </div>
+    <div class="lapi-note" id="apiNote">Connecting to: <span id="apiNoteUrl">not set</span></div>
+  </div>
+</div>
+
+<!-- App Shell -->
+<div id="app">
+  <div class="topbar">
+    <div class="tbl">
+      <div class="tem">వి</div>
+      <div class="tnm">TG<span>VVK</span></div>
+    </div>
+    <div class="tsp"></div>
+    <span id="demoBarTag" class="demo-bar-tag" style="display:none">✨ Demo Mode</span>
+    <span class="tok-info" id="tokenInfo">JWT · 24h</span>
+    <span class="rpill" id="rpill"></span>
+    <span class="tuser" id="tuser"></span>
+    <button class="tbtn" onclick="doLogout()">Sign Out</button>
+  </div>
+  <div class="main">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="content" id="content">
+      <div class="loading"><div class="spin"></div> Loading…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let API_BASE = localStorage.getItem('tgvvk_api') || '';
+let TOKEN = localStorage.getItem('tgvvk_token') || null;
+let ROLE = null, USER = null;
+let CHARTS = {};
+let DEMO_MODE = false;
+let currentVideoId = null, currentVideoStudentId = null;
+
+if (API_BASE) {
+  document.getElementById('apiNoteUrl').textContent = API_BASE;
+  document.getElementById('apiUrlInput').value = API_BASE;
+}
+
+// ═══════════════════════════════════════════════════
+// MOCK DATA (Demo Mode — no backend needed)
+// ═══════════════════════════════════════════════════
+const MOCK = {
+  users: {
+    admin:     { id:1,  role:'admin',     username:'admin',     student_id:null,  school_id:null, district:null,        token:'demo-admin'    },
+    teacher1:  { id:2,  role:'teacher',   username:'teacher1',  student_id:null,  school_id:1,    district:'Hyderabad', token:'demo-teacher'  },
+    district1: { id:3,  role:'district',  username:'district1', student_id:null,  school_id:null, district:'Hyderabad', token:'demo-district' },
+    ravi:      { id:5,  role:'student',   username:'ravi',      student_id:1,     school_id:1,    district:null,        token:'demo-ravi'     },
+    arjun:     { id:6,  role:'student',   username:'arjun',     student_id:3,     school_id:1,    district:null,        token:'demo-arjun'    },
+  },
+  passwords: { admin:'admin123', teacher1:'teacher123', district1:'district123', ravi:'ravi123', arjun:'arjun123', priya:'priya123', principal1:'prin123' },
+  summary: { total_students:7, dropout_risk:{HIGH:2,MEDIUM:2,LOW:3}, open_alerts:4, fraud_alerts:1, avg_attendance:70.0 },
+  students: [
+    {id:1,name:'Ravi Kumar',  class:'2',school_id:1,school_name:'ZPHS Rampur',  district:'Hyderabad',parent_phone:'9000000001',attendance_percentage:45.0,dropout_risk:'HIGH'},
+    {id:2,name:'Lakshmi Devi',class:'7',school_id:1,school_name:'ZPHS Rampur',  district:'Hyderabad',parent_phone:'9000000002',attendance_percentage:68.0,dropout_risk:'MEDIUM'},
+    {id:3,name:'Arjun Reddy', class:'8',school_id:1,school_name:'ZPHS Rampur',  district:'Hyderabad',parent_phone:'9000000003',attendance_percentage:82.0,dropout_risk:'LOW'},
+    {id:4,name:'Priya Sharma',class:'3',school_id:2,school_name:'ZPHS Lakshmipur',district:'Warangal',parent_phone:'9000000004',attendance_percentage:55.0,dropout_risk:'HIGH'},
+    {id:5,name:'Suresh Naidu',class:'9',school_id:2,school_name:'ZPHS Lakshmipur',district:'Warangal',parent_phone:'9000000005',attendance_percentage:78.0,dropout_risk:'LOW'},
+    {id:6,name:'Anitha Bai',  class:'1',school_id:3,school_name:'ZPHS Kamareddy',district:'Kamareddy',parent_phone:'9000000006',attendance_percentage:62.0,dropout_risk:'MEDIUM'},
+    {id:7,name:'Kiran Rao',   class:'10',school_id:3,school_name:'ZPHS Kamareddy',district:'Kamareddy',parent_phone:'9000000007',attendance_percentage:90.0,dropout_risk:'LOW'},
+  ],
+  alerts: [
+    {id:1,student_id:1,student_name:'Ravi Kumar',  class:'2',school_name:'ZPHS Rampur',   alert_type:'DROPOUT',severity:'HIGH',  message:'Attendance 45% — HIGH dropout risk',  status:'OPEN',    created_at:'2024-01-15'},
+    {id:2,student_id:4,student_name:'Priya Sharma',class:'3',school_name:'ZPHS Lakshmipur',alert_type:'DROPOUT',severity:'HIGH',  message:'Attendance 55% — HIGH dropout risk',  status:'OPEN',    created_at:'2024-01-15'},
+    {id:3,student_id:1,student_name:'Ravi Kumar',  class:'2',school_name:'ZPHS Rampur',   alert_type:'FRAUD',  severity:'HIGH',  message:'Meal fraud: 25 meals vs 10 expected', status:'OPEN',    created_at:'2024-01-15'},
+    {id:4,student_id:2,student_name:'Lakshmi Devi',class:'7',school_name:'ZPHS Rampur',   alert_type:'DROPOUT',severity:'MEDIUM',message:'Attendance 68% — MEDIUM risk',         status:'OPEN',    created_at:'2024-01-14'},
+    {id:5,student_id:3,student_name:'Arjun Reddy', class:'8',school_name:'ZPHS Rampur',   alert_type:'DROPOUT',severity:'LOW',   message:'Routine check — LOW risk',             status:'RESOLVED',created_at:'2024-01-10'},
+  ],
+  meals: [
+    {id:1,student_id:1,student_name:'Ravi Kumar',  date:'2024-01-15',meals_served:25,attendance_percentage:45.0,fraud_flag:1},
+    {id:2,student_id:2,student_name:'Lakshmi Devi',date:'2024-01-15',meals_served:18,attendance_percentage:68.0,fraud_flag:0},
+    {id:3,student_id:3,student_name:'Arjun Reddy', date:'2024-01-15',meals_served:20,attendance_percentage:82.0,fraud_flag:0},
+    {id:4,student_id:4,student_name:'Priya Sharma',date:'2024-01-15',meals_served:12,attendance_percentage:55.0,fraud_flag:0},
+    {id:5,student_id:5,student_name:'Suresh Naidu',date:'2024-01-15',meals_served:20,attendance_percentage:78.0,fraud_flag:0},
+  ],
+  scores: {
+    1:[{subject:'Telugu',score:38},{subject:'English',score:42},{subject:'Maths',score:55},{subject:'EVS',score:60}],
+    2:[{subject:'Telugu',score:72},{subject:'English',score:65},{subject:'Maths',score:58},{subject:'Science',score:70},{subject:'Social',score:75}],
+    3:[{subject:'Telugu',score:85},{subject:'English',score:78},{subject:'Maths',score:90},{subject:'Science',score:82},{subject:'Social',score:79}],
+    4:[{subject:'Telugu',score:50},{subject:'English',score:45},{subject:'Maths',score:48},{subject:'EVS',score:52}],
+    5:[{subject:'Telugu',score:80},{subject:'English',score:75},{subject:'Maths',score:88},{subject:'Science',score:85},{subject:'Social',score:72}],
+    6:[{subject:'Telugu',score:55},{subject:'English',score:60},{subject:'Maths',score:50},{subject:'EVS',score:65}],
+    7:[{subject:'Telugu',score:92},{subject:'English',score:88},{subject:'Maths',score:95},{subject:'Science',score:90},{subject:'Social',score:85}],
+  },
+  xp: {1:{student_id:1,total_xp:320,level:1,streak_days:3},2:{student_id:2,total_xp:850,level:1,streak_days:7},3:{student_id:3,total_xp:1420,level:2,streak_days:12},7:{student_id:7,total_xp:2200,level:3,streak_days:20}},
+  leaderboard: [{name:'Kiran Rao',class:'10',total_xp:2200,level:3,streak_days:20},{name:'Arjun Reddy',class:'8',total_xp:1420,level:2,streak_days:12},{name:'Suresh Naidu',class:'9',total_xp:1680,level:2,streak_days:15},{name:'Lakshmi Devi',class:'7',total_xp:850,level:1,streak_days:7},{name:'Anitha Bai',class:'1',total_xp:540,level:1,streak_days:5}],
+  district: [{district:'Hyderabad',students:3,avg_att:65.0,high_risk:1,medium_risk:1},{district:'Warangal',students:2,avg_att:66.5,high_risk:1,medium_risk:0},{district:'Kamareddy',students:2,avg_att:76.0,high_risk:0,medium_risk:1}],
+  school: [{name:'ZPHS Rampur',district:'Hyderabad',students:3,avg_att:65.0,high_risk:1},{name:'ZPHS Lakshmipur',district:'Warangal',students:2,avg_att:66.5,high_risk:1},{name:'ZPHS Kamareddy',district:'Kamareddy',students:2,avg_att:76.0,high_risk:0}],
+  content: [
+    {id:'tel_01',subject:'Telugu',class_range:'1-3',class_min:1,class_max:3,topic:'Aksharalu — Vowels',content_type:'video',youtube_id:'cQwuBXGrgNY',difficulty:'basic',duration_min:8,language:'Telugu',thumbnail_emoji:'🔤'},
+    {id:'tel_02',subject:'Telugu',class_range:'1-3',class_min:1,class_max:3,topic:'Telugu Padyalu',content_type:'video',youtube_id:'QH2-TGUlwu4',difficulty:'basic',duration_min:10,language:'Telugu',thumbnail_emoji:'📖'},
+    {id:'eng_01',subject:'English',class_range:'1-3',class_min:1,class_max:3,topic:'Phonics — ABCD Song',content_type:'video',youtube_id:'ENFRlNKUJtY',difficulty:'basic',duration_min:7,language:'English',thumbnail_emoji:'🔤'},
+    {id:'mat_01',subject:'Maths',class_range:'1-3',class_min:1,class_max:3,topic:'Numbers 1-100 Song',content_type:'video',youtube_id:'D0NNR7E9RxA',difficulty:'basic',duration_min:9,language:'Telugu',thumbnail_emoji:'🔢'},
+    {id:'mat_02',subject:'Maths',class_range:'1-3',class_min:1,class_max:3,topic:'Addition for Kids',content_type:'video',youtube_id:'ysIMSxSGTEQ',difficulty:'basic',duration_min:10,language:'Telugu',thumbnail_emoji:'➕'},
+    {id:'mat_04',subject:'Maths',class_range:'8-10',class_min:8,class_max:10,topic:'Algebra Basics',content_type:'video',youtube_id:'NybHckSEQBI',difficulty:'hard',duration_min:20,language:'English',thumbnail_emoji:'📐'},
+    {id:'sci_01',subject:'Science',class_range:'1-5',class_min:1,class_max:5,topic:'Plants and Animals',content_type:'video',youtube_id:'jZA2X7s7gOQ',difficulty:'basic',duration_min:11,language:'Telugu',thumbnail_emoji:'🌿'},
+    {id:'sci_02',subject:'Science',class_range:'6-8',class_min:6,class_max:8,topic:'Human Body Systems',content_type:'video',youtube_id:'VjDNHk-OMjg',difficulty:'medium',duration_min:16,language:'English',thumbnail_emoji:'🫀'},
+    {id:'soc_02',subject:'Social',class_range:'6-8',class_min:6,class_max:8,topic:'Telangana History',content_type:'video',youtube_id:'T4bNq-9rkec',difficulty:'medium',duration_min:18,language:'Telugu',thumbnail_emoji:'🏛️'},
+  ],
+  history: {1:[],2:[],3:[{student_id:3,content_id:'mat_04',subject:'Maths',topic:'Algebra Basics',completed:1,xp_earned:50,accessed_at:'2024-01-14'}]},
+  agents_batch: null, // computed on demand
+};
+
+function mockAgent(sid) {
+  const st = MOCK.students.find(s => s.id === sid);
+  if (!st) return null;
+  const scores = MOCK.scores[sid] || [];
+  const weak = scores.filter(s => s.score < 65).map(s => s.subject);
+  const avg = scores.length ? Math.round(scores.reduce((a,b)=>a+b.score,0)/scores.length) : 50;
+  const prob = Math.min(Math.round((100-st.attendance_percentage)*0.40 + (100-avg)*0.30), 99);
+  const forecast = prob > 70 ? 'CRITICAL — home visit required' : prob > 40 ? 'MODERATE — parent contact needed' : 'STABLE — standard monitoring';
+  return { student_id:sid, student_name:st.name, attendance_percentage:st.attendance_percentage, dropout_risk:st.dropout_risk, dropout_probability:prob, weak_subjects:weak, avg_score:avg, thirty_day_forecast:forecast, alert_created:st.dropout_risk==='HIGH', fraud_detected:false, agents_run:['AttendanceAgent','DropoutAgent','KnowledgeAgent','PredictionAgent','AlertAgent','ReportAgent'] };
+}
+
+function mockApi(path, method, body) {
+  const p = path.split('?')[0];
+  const qs = path.includes('?') ? Object.fromEntries(new URLSearchParams(path.split('?')[1])) : {};
+
+  if (p === '/login' && method === 'POST') {
+    const u = MOCK.users[body.username];
+    if (u && MOCK.passwords[body.username] === body.password)
+      return { token: u.token, role: u.role, username: u.username, student_id: u.student_id, expires_in: '24 hours (demo)', auth_type: 'demo' };
+    return Promise.reject({ detail: 'Invalid username or password' });
+  }
+  if (p === '/me') return USER;
+  if (p === '/logout') return { message: 'ok' };
+  if (p === '/reports/summary') return MOCK.summary;
+  if (p === '/reports/district') return MOCK.district;
+  if (p === '/reports/school') return MOCK.school;
+  if (p === '/students') {
+    if (USER?.role === 'teacher') return MOCK.students.filter(s => s.school_id === USER.school_id);
+    if (USER?.role === 'student') return MOCK.students.filter(s => s.id === USER.student_id);
+    return MOCK.students;
+  }
+  const sidMatch = p.match(/^\/students\/(\d+)$/);
+  if (sidMatch) return MOCK.students.find(s => s.id === parseInt(sidMatch[1])) || null;
+  if (p === '/alerts') {
+    let a = [...MOCK.alerts];
+    if (qs.status) a = a.filter(x => x.status === qs.status);
+    return a;
+  }
+  if (p.match(/^\/alerts\/\d+\/resolve$/) && method === 'PUT') {
+    const id = parseInt(p.split('/')[2]);
+    const a = MOCK.alerts.find(x => x.id === id);
+    if (a) { a.status = 'RESOLVED'; MOCK.summary.open_alerts = Math.max(0, MOCK.summary.open_alerts - 1); }
+    return { message: 'Alert resolved', alert_id: id };
+  }
+  if (p === '/meals') return MOCK.meals;
+  if (p === '/meals' && method === 'POST') {
+    const st = MOCK.students.find(s => s.id === body.student_id);
+    const expected = Math.floor((st.attendance_percentage/100)*22);
+    const fraud = body.meals_served > (expected+2);
+    return { message:'Meal recorded', fraud_detected:fraud, meals_served:body.meals_served, expected };
+  }
+  if (p === '/knowledge/content') {
+    let c = MOCK.content;
+    if (qs.class_level) c = c.filter(x => x.class_min <= parseInt(qs.class_level) && x.class_max >= parseInt(qs.class_level));
+    return c;
+  }
+  const recMatch = p.match(/^\/knowledge\/recommend\/(\d+)$/);
+  if (recMatch) {
+    const sid = parseInt(recMatch[1]);
+    const st = MOCK.students.find(s => s.id === sid);
+    const scores = MOCK.scores[sid] || [];
+    const weak = scores.filter(s => s.score < 65).map(s => s.subject);
+    const strong = scores.filter(s => s.score >= 80).map(s => s.subject);
+    const score_map = Object.fromEntries(scores.map(s => [s.subject, s.score]));
+    const recs = MOCK.content.filter(c => weak.includes(c.subject));
+    return { student_id:sid, student_name:st?.name, class:st?.class, weak_subjects:weak, strong_subjects:strong, subject_scores:score_map, recommendations:recs, total:recs.length };
+  }
+  if (p === '/knowledge/scores' && method === 'POST') return { message:'Score recorded' };
+  const scoresMatch = p.match(/^\/knowledge\/scores\/(\d+)$/);
+  if (scoresMatch) return (MOCK.scores[parseInt(scoresMatch[1])] || []).map(s=>({...s,student_id:parseInt(scoresMatch[1])}));
+  if (p === '/knowledge/history' && method === 'POST') { return { message:'Recorded', xp_earned:50 }; }
+  const histMatch = p.match(/^\/knowledge\/history\/(\d+)$/);
+  if (histMatch) return MOCK.history[parseInt(histMatch[1])] || [];
+  const xpMatch = p.match(/^\/knowledge\/xp\/(\d+)$/);
+  if (xpMatch) return MOCK.xp[parseInt(xpMatch[1])] || { student_id:parseInt(xpMatch[1]), total_xp:0, level:1, streak_days:0 };
+  if (p === '/knowledge/leaderboard') return MOCK.leaderboard;
+  if (p === '/knowledge/class-summary') return [];
+  if (p === '/attendance' && method === 'POST') {
+    const st = MOCK.students.find(s => s.id === body.student_id);
+    if (!body.present && st) st.attendance_percentage = Math.max(0, st.attendance_percentage - 3);
+    const risk = st.attendance_percentage < 60 ? 'HIGH' : st.attendance_percentage < 75 ? 'MEDIUM' : 'LOW';
+    if (st) st.dropout_risk = risk;
+    return { message:'Attendance marked', new_percentage:st?.attendance_percentage, dropout_risk:risk };
+  }
+  const attMatch = p.match(/^\/attendance\/(\d+)$/);
+  if (attMatch) return [];
+  const agentMatch = p.match(/^\/agents\/run\/(\d+)$/);
+  if (agentMatch) return mockAgent(parseInt(agentMatch[1]));
+  if (p === '/agents/batch') {
+    const results = MOCK.students.map(s => mockAgent(s.id));
+    return { processed:results.length, high_risk_count:results.filter(r=>r.dropout_risk==='HIGH').length, results, status:'complete' };
+  }
+  if (p === '/tutor' && method === 'POST') {
+    const responses = {
+      'photosynthesis': 'Photosynthesis (కిరణజన్య సంయోగక్రియ) is how plants make their own food! ☀️ They use sunlight, water (H₂O) from roots, and CO₂ from air. Chlorophyll in leaves captures sunlight and converts it into glucose + oxygen. Remember: Sun + Water + CO₂ → Glucose + Oxygen. You breathe the oxygen plants release! 🌿',
+      'fraction': 'A fraction (భిన్నం) shows a part of a whole. It has numerator (లవం) on top and denominator (హరం) on bottom. Example: ½ = 1 part out of 2. To add fractions with same denominator — just add numerators: ½ + ½ = 1. For different denominators, find LCM first! Keep practising! 🔢',
+      'telangana': 'Telangana (తెలంగాణ) became India\'s 29th state on June 2, 2014. 🎉 Capital: Hyderabad. It has 33 districts. Famous for: Charminar, Golconda Fort, Pochampally sarees, and the Kakatiya dynasty. Jai Telangana! 🌟',
+      'water cycle': 'The water cycle (నీటి చక్రం): 1) Evaporation ☀️ — sun heats water, it rises as vapor. 2) Condensation 🌫️ — vapor cools, forms clouds. 3) Precipitation 🌧️ — rain falls. 4) Collection 🌊 — water gathers in rivers. Then repeats forever! Amazing, right?',
+    };
+    const q = (body.question || '').toLowerCase();
+    const key = Object.keys(responses).find(k => q.includes(k));
+    return { answer: key ? responses[key] : `Great question about "${body.question}"! 📚 Study your textbook on this topic, note key words, and draw a diagram. Demo mode gives limited answers — set ANTHROPIC_API_KEY on your backend for live AI responses!`, ai_powered: false, model: 'demo-fallback' };
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════════════
+// API LAYER — routes to mock or real backend
+// ═══════════════════════════════════════════════════
+async function api(path, method = 'GET', body = null) {
+  if (DEMO_MODE) {
+    await new Promise(r => setTimeout(r, 60 + Math.random()*80)); // simulate latency
+    try {
+      const result = mockApi(path, method, body);
+      if (result && result.detail) throw new Error(result.detail);
+      return result;
+    } catch(e) { toast('Demo: ' + e.message, 'err'); return null; }
+  }
+
+  const opts = {
+    method,
+    headers: {
+      'Content-Type': 'application/json',
+      ...(TOKEN ? { 'Authorization': `Bearer ${TOKEN}` } : {})
+    }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  try {
+    const r = await fetch(API_BASE + path, opts);
+    if (r.status === 401) { toast('Session expired — please login again', 'warn'); forceLogout(); return null; }
+    if (!r.ok) {
+      const err = await r.json().catch(() => ({ detail: r.statusText }));
+      throw new Error(err.detail || r.statusText);
+    }
+    return await r.json();
+  } catch (e) {
+    if (e.message.includes('fetch') || e.message.includes('Failed')) {
+      toast('Cannot reach backend. Use Demo Mode or check backend URL.', 'err');
+    } else {
+      toast('Error: ' + e.message, 'err');
+    }
+    return null;
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// CONFIG / DEMO MODE
+// ═══════════════════════════════════════════════════
+function setApiUrl() {
+  API_BASE = document.getElementById('apiUrlInput').value.trim().replace(/\/$/, '');
+  localStorage.setItem('tgvvk_api', API_BASE);
+  document.getElementById('apiNoteUrl').textContent = API_BASE;
+  document.getElementById('configBanner').style.display = 'none';
+  toast('Backend URL set: ' + API_BASE, 'info');
+}
+
+function activateDemoMode() {
+  DEMO_MODE = true;
+  document.getElementById('configBanner').style.display = 'none';
+  document.getElementById('demoBadgeLogin').style.display = 'flex';
+  document.getElementById('apiNote').style.display = 'none';
+  // Auto-login as admin in demo mode
+  TOKEN = 'demo-admin';
+  ROLE = 'admin';
+  USER = { ...MOCK.users.admin, role: 'admin' };
+  launchApp();
+  toast('Demo Mode active — full mock data loaded', 'ok');
+}
+
+// ═══════════════════════════════════════════════════
+// AUTH
+// ═══════════════════════════════════════════════════
+function fillLogin(u, p) {
+  document.getElementById('lun').value = u;
+  document.getElementById('lpw').value = p;
+}
+
+async function doLogin() {
+  const u = document.getElementById('lun').value.trim();
+  const p = document.getElementById('lpw').value;
+  const errEl = document.getElementById('lerr');
+  errEl.style.display = 'none';
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = true; btn.textContent = 'Signing in…';
+
+  const data = await api('/login', 'POST', { username: u, password: p });
+
+  btn.disabled = false; btn.textContent = 'Sign In';
+
+  if (!data) {
+    if (!DEMO_MODE && !API_BASE) {
+      errEl.textContent = 'No backend URL set. Click "Demo Mode" to explore without a backend.';
+    } else {
+      errEl.textContent = 'Cannot connect to backend. Check the URL above or use Demo Mode.';
+    }
+    errEl.style.display = 'block';
+    return;
+  }
+
+  TOKEN = data.token;
+  ROLE = data.role;
+  USER = { username: data.username, role: data.role, student_id: data.student_id, user_id: data.user_id };
+  localStorage.setItem('tgvvk_token', TOKEN);
+  document.getElementById('tokenInfo').textContent = `JWT · ${data.expires_in || '24h'}`;
+  launchApp();
+}
+
+function launchApp() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('app').style.display = 'flex';
+  document.getElementById('rpill').textContent = ROLE.charAt(0).toUpperCase() + ROLE.slice(1);
+  document.getElementById('rpill').className = 'rpill r' + ROLE.charAt(0);
+  document.getElementById('tuser').textContent = USER.username;
+  if (DEMO_MODE) document.getElementById('demoBarTag').style.display = 'inline-flex';
+  buildSidebar();
+  loadDefaultPage();
+}
+
+document.getElementById('lpw').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+
+async function doLogout() {
+  await api('/logout', 'POST');
+  forceLogout();
+}
+
+function forceLogout() {
+  TOKEN = null; ROLE = null; USER = null; DEMO_MODE = false;
+  localStorage.removeItem('tgvvk_token');
+  Object.values(CHARTS).forEach(c => c.destroy()); CHARTS = {};
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'flex';
+  document.getElementById('demoBarTag').style.display = 'none';
+  document.getElementById('demoBadgeLogin').style.display = 'none';
+  document.getElementById('configBanner').style.display = 'flex';
+}
+
+// Auto-login on page load
+window.addEventListener('DOMContentLoaded', async () => {
+  if (API_BASE) {
+    document.getElementById('apiNoteUrl').textContent = API_BASE;
+    document.getElementById('configBanner').style.display = 'none';
+  }
+  if (TOKEN && API_BASE) {
+    const me = await api('/me');
+    if (me) {
+      ROLE = me.role; USER = me;
+      document.getElementById('tokenInfo').textContent = 'JWT · Active';
+      launchApp();
+    } else {
+      TOKEN = null; localStorage.removeItem('tgvvk_token');
+    }
+  }
+});
+
+// ═══════════════════════════════════════════════════
+// SIDEBAR
+// ═══════════════════════════════════════════════════
+function buildSidebar() {
+  const menus = {
+    admin: [
+      { lbl: 'Overview', items: [{ ic:'📊',t:'Dashboard',pg:'dashboard'},{ ic:'🗺️',t:'Districts',pg:'districts'}] },
+      { lbl: 'Students', items: [{ ic:'🧑‍🎓',t:'All Students',pg:'students'},{ ic:'✅',t:'Attendance',pg:'attendance'},{ ic:'🍱',t:'Meals & Fraud',pg:'meals'}] },
+      { lbl: 'Intelligence', items: [{ ic:'🤖',t:'AI Agents',pg:'agents'},{ ic:'🔮',t:'Predictions',pg:'predictions'},{ ic:'💬',t:'WhatsApp Alerts',pg:'whatsapp'}] },
+      { lbl: 'Reports', items: [{ ic:'🚨',t:'Alerts',pg:'alerts',badge:true},{ ic:'📈',t:'Analytics',pg:'reports'}] },
+    ],
+    teacher: [
+      { lbl: 'My Class', items: [{ ic:'📊',t:'Dashboard',pg:'dashboard'},{ ic:'🧑‍🎓',t:'My Students',pg:'students'},{ ic:'✅',t:'Attendance',pg:'attendance'}] },
+      { lbl: 'Monitor', items: [{ ic:'🚨',t:'Alerts',pg:'alerts',badge:true},{ ic:'🍱',t:'Meals',pg:'meals'},{ ic:'🤖',t:'AI Agents',pg:'agents'}] },
+      { lbl: 'Content', items: [{ ic:'📺',t:'Videos',pg:'videos'},{ ic:'📈',t:'Reports',pg:'reports'}] },
+    ],
+    district: [
+      { lbl: 'Overview', items: [{ ic:'📊',t:'Dashboard',pg:'dashboard'},{ ic:'🗺️',t:'Districts',pg:'districts'}] },
+      { lbl: 'Monitor', items: [{ ic:'🚨',t:'Alerts',pg:'alerts',badge:true},{ ic:'🔮',t:'Predictions',pg:'predictions'},{ ic:'📈',t:'Analytics',pg:'reports'}] },
+    ],
+    principal: [
+      { lbl: 'School', items: [{ ic:'📊',t:'Dashboard',pg:'dashboard'},{ ic:'🧑‍🎓',t:'Students',pg:'students'}] },
+      { lbl: 'Monitor', items: [{ ic:'🚨',t:'Alerts',pg:'alerts',badge:true},{ ic:'🍱',t:'Meals',pg:'meals'},{ ic:'📈',t:'Reports',pg:'reports'}] },
+    ],
+    student: [
+      { lbl: 'My Learning', items: [{ ic:'🏠',t:'My Portal',pg:'student_home'},{ ic:'📺',t:'Watch Videos',pg:'videos'},{ ic:'⭐',t:'My Progress',pg:'progress'}] },
+      { lbl: 'My School', items: [{ ic:'📊',t:'My Dashboard',pg:'student_dash'},{ ic:'🤖',t:'AI Tutor',pg:'ai_tutor'}] },
+    ],
+  };
+  const menu = menus[ROLE] || menus.admin;
+  let html = '';
+  menu.forEach(g => {
+    html += `<div class="sg"><div class="sglbl">${g.lbl}</div>`;
+    g.items.forEach(item => {
+      html += `<div class="ni" data-pg="${item.pg}" onclick="showPage('${item.pg}',this)">
+        <span class="ic">${item.ic}</span>${item.t}
+        ${item.badge ? `<span class="nbadge" id="alertBadge">0</span>` : ''}
+      </div>`;
+    });
+    html += '</div>';
+  });
+  document.getElementById('sidebar').innerHTML = html;
+  loadAlertBadge();
+}
+
+async function loadAlertBadge() {
+  const data = await api('/alerts?status=OPEN');
+  const badge = document.getElementById('alertBadge');
+  if (badge && data) badge.textContent = data.length;
+}
+
+function loadDefaultPage() {
+  const defaults = { admin:'dashboard', teacher:'dashboard', district:'dashboard', principal:'dashboard', student:'student_home' };
+  const pg = defaults[ROLE] || 'dashboard';
+  const el = document.querySelector(`.ni[data-pg="${pg}"]`);
+  showPage(pg, el);
+}
+
+// ═══════════════════════════════════════════════════
+// PAGE ROUTER
+// ═══════════════════════════════════════════════════
+function showPage(pg, el) {
+  document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
+  if (el?.classList) el.classList.add('active');
+  else { const m = document.querySelector(`.ni[data-pg="${pg}"]`); if (m) m.classList.add('active'); }
+  Object.values(CHARTS).forEach(c => c.destroy()); CHARTS = {};
+  const pages = {
+    dashboard:renderDashboard, students:renderStudents, attendance:renderAttendance,
+    alerts:renderAlerts, meals:renderMeals, whatsapp:renderWhatsApp,
+    agents:renderAgents, predictions:renderPredictions, reports:renderReports,
+    districts:renderDistricts, videos:renderVideos,
+    student_home:renderStudentHome, student_dash:renderStudentDash,
+    progress:renderProgress, ai_tutor:renderAITutor,
+  };
+  setContent('<div class="loading"><div class="spin"></div> Loading…</div>');
+  setTimeout(async () => {
+    if (pages[pg]) await pages[pg]();
+    else setContent(`<div class="ph"><h1>${pg}</h1><p>Coming soon</p></div>`);
+  }, 80);
+}
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+function setContent(h) { document.getElementById('content').innerHTML = h; }
+function abar(p) {
+  const c = p < 60 ? 'var(--red)' : p < 75 ? 'var(--yellow)' : 'var(--green)';
+  return `<div class="abar"><div class="abarF" style="width:${p}%;background:${c}"></div></div>`;
+}
+function bk(v) {
+  const m = { HIGH:'H', MEDIUM:'M', LOW:'L', OPEN:'O', RESOLVED:'R', FRAUD:'FRAUD', DROPOUT:'DROP' };
+  return `<span class="badge b${m[v]||v}">${v}</span>`;
+}
+function dc(id) { if (CHARTS[id]) { CHARTS[id].destroy(); delete CHARTS[id]; } }
+function ch(id, type, data, opts) {
+  dc(id);
+  const el = document.getElementById(id);
+  if (!el) return;
+  CHARTS[id] = new Chart(el, {
+    type, data,
+    options: {
+      ...opts,
+      animation: { duration: 700 },
+      plugins: { ...(opts?.plugins||{}), legend: { labels: { color:'#8E8E93', font:{size:11}, boxWidth:10 }, ...(opts?.plugins?.legend||{}) } }
+    }
+  });
+}
+function toast(msg, type = 'ok') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3200);
+}
+const chartColors = { neutral:'#E5E5EA', red:'#FF3B30', yellow:'#FF9500', green:'#34C759', blue:'#007AFF', purple:'#AF52DE' };
+
+// ═══════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════
+async function renderDashboard() {
+  const [summary, students] = await Promise.all([api('/reports/summary'), api('/students')]);
+  if (!summary) return;
+  const { total_students:tot, dropout_risk:dr, open_alerts:oa, fraud_alerts:fa, avg_attendance:avg } = summary;
+  setContent(`
+    <div class="ph"><h1>Dashboard</h1><p>Real-time monitoring — all data from backend</p></div>
+    <div class="sgrid">
+      <div class="sc or"><span class="sc-icon">🧑‍🎓</span><div class="sclbl">Total Students</div><div class="scval">${tot}</div><div class="scsub">Enrolled</div></div>
+      <div class="sc re"><span class="sc-icon">⚠️</span><div class="sclbl">High Risk</div><div class="scval">${dr.HIGH}</div><div class="scsub">Below 60% attendance</div></div>
+      <div class="sc am"><span class="sc-icon">📊</span><div class="sclbl">Medium Risk</div><div class="scval">${dr.MEDIUM}</div><div class="scsub">60–75% range</div></div>
+      <div class="sc gr"><span class="sc-icon">✅</span><div class="sclbl">Low Risk</div><div class="scval">${dr.LOW}</div><div class="scsub">Above 75%</div></div>
+      <div class="sc bl"><span class="sc-icon">🚨</span><div class="sclbl">Open Alerts</div><div class="scval">${oa}</div><div class="scsub">Require action</div></div>
+      <div class="sc pu"><span class="sc-icon">📅</span><div class="sclbl">Avg Attendance</div><div class="scval">${avg}%</div><div class="scsub">All students</div></div>
+    </div>
+    <div class="g2">
+      <div class="cchart"><h3>Dropout Risk Distribution</h3><canvas id="rC"></canvas></div>
+      <div class="cchart"><h3>Attendance by Student</h3><canvas id="aC"></canvas></div>
+    </div>
+    <div class="tw">
+      <div class="twh"><h3>🔴 At-Risk Students</h3></div>
+      <table><thead><tr><th>Name</th><th>Class</th><th>School</th><th>Attendance</th><th>Risk</th></tr></thead>
+      <tbody>${(students||[]).filter(s=>s.dropout_risk!=='LOW').map(s=>`
+        <tr><td><strong>${s.name}</strong></td><td>Class ${s.class}</td><td>${s.school_name||'—'}</td>
+        <td>${abar(s.attendance_percentage)}${s.attendance_percentage}%</td>
+        <td>${bk(s.dropout_risk)}</td></tr>`).join('')}
+      </tbody></table>
+    </div>
+  `);
+  setTimeout(() => {
+    ch('rC','doughnut',{labels:['High','Medium','Low'],datasets:[{data:[dr.HIGH,dr.MEDIUM,dr.LOW],backgroundColor:['#FF3B30','#FF9500','#34C759'],borderWidth:0,borderRadius:4}]},{cutout:'68%'});
+    if (students) ch('aC','bar',{labels:students.map(s=>s.name.split(' ')[0]),datasets:[{label:'Att%',data:students.map(s=>s.attendance_percentage),backgroundColor:students.map(s=>s.dropout_risk==='HIGH'?'rgba(255,59,48,.7)':s.dropout_risk==='MEDIUM'?'rgba(255,149,0,.7)':'rgba(52,199,89,.7)'),borderRadius:6,borderSkipped:false}]},{scales:{y:{min:0,max:100,ticks:{color:'#8E8E93'},grid:{color:'rgba(0,0,0,.04)'}},x:{ticks:{color:'#8E8E93'},grid:{display:false}}},plugins:{legend:{display:false}}});
+  },150);
+}
+
+// ═══════════════════════════════════════════════════
+// STUDENTS
+// ═══════════════════════════════════════════════════
+async function renderStudents() {
+  const students = await api('/students');
+  if (!students) return;
+  setContent(`
+    <div class="ph"><h1>Student Registry</h1><p>${students.length} students loaded</p></div>
+    <div class="tw">
+      <div class="twh"><h3>All Students</h3><input class="tsrch" placeholder="🔍 Search…" oninput="filterSt(this.value,${JSON.stringify(students).replace(/"/g,'&quot;')})"/></div>
+      <table><thead><tr><th>Name</th><th>Class</th><th>School</th><th>District</th><th>Attendance</th><th>Risk</th></tr></thead>
+      <tbody id="stb">${stRows(students)}</tbody></table>
+    </div>
+  `);
+}
+function stRows(sts) {
+  return sts.map(s=>`<tr>
+    <td><strong>${s.name}</strong></td><td>Class ${s.class}</td><td>${s.school_name||'—'}</td>
+    <td><span style="color:var(--tx3)">${s.district||'—'}</span></td>
+    <td>${abar(s.attendance_percentage)}${parseFloat(s.attendance_percentage).toFixed(1)}%</td>
+    <td>${bk(s.dropout_risk)}</td>
+  </tr>`).join('');
+}
+function filterSt(q, sts) {
+  const f = sts.filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
+  const el = document.getElementById('stb');
+  if (el) el.innerHTML = stRows(f);
+}
+
+// ═══════════════════════════════════════════════════
+// ATTENDANCE
+// ═══════════════════════════════════════════════════
+async function renderAttendance() {
+  const students = await api('/students');
+  if (!students) return;
+  const today = new Date().toISOString().split('T')[0];
+  setContent(`
+    <div class="ph"><h1>Attendance</h1><p>Mark attendance — auto-calculates risk and auto-creates alerts</p></div>
+    <div class="card"><h3>📝 Mark Attendance</h3>
+      <div class="frow">
+        <div class="fg"><label>Student</label>
+          <select id="asel">${students.map(s=>`<option value="${s.id}">${s.name} (Class ${s.class})</option>`).join('')}</select>
+        </div>
+        <div class="fg"><label>Date</label><input type="date" id="adate" value="${today}"/></div>
+        <button class="btn btn-gr" onclick="markAtt(true)">✓ Present</button>
+        <button class="btn btn-re" onclick="markAtt(false)">✗ Absent</button>
+      </div>
+      <div id="attResult" style="margin-top:12px;font-size:13px;color:var(--tx3)"></div>
+    </div>
+    <div class="tw"><div class="twh"><h3>Current Attendance Status</h3></div>
+      <table><thead><tr><th>Name</th><th>Class</th><th>Attendance %</th><th>Risk</th><th>Trend</th></tr></thead>
+      <tbody id="attTb">${students.map(s=>`<tr>
+        <td><strong>${s.name}</strong></td><td>Class ${s.class}</td>
+        <td>${abar(s.attendance_percentage)}${parseFloat(s.attendance_percentage).toFixed(1)}%</td>
+        <td>${bk(s.dropout_risk)}</td>
+        <td style="color:${s.attendance_percentage>75?'var(--green)':s.attendance_percentage>60?'var(--yellow)':'var(--red)'}">
+          ${s.attendance_percentage>75?'↑ Good':s.attendance_percentage>60?'→ Watch':'↓ Critical'}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>
+  `);
+}
+
+async function markAtt(present) {
+  const sid = parseInt(document.getElementById('asel').value);
+  const date = document.getElementById('adate').value;
+  if (!date) { toast('Select a date','warn'); return; }
+  const r = await api('/attendance','POST',{student_id:sid,date,present});
+  if (r) {
+    const msg = `${present?'✓ Present':'✗ Absent'} recorded. Attendance: ${r.new_percentage}% — Risk: ${r.dropout_risk}`;
+    document.getElementById('attResult').innerHTML = `<span style="color:${present?'var(--green)':r.dropout_risk==='HIGH'?'var(--red)':'var(--yellow)'}">${msg}</span>`;
+    toast(msg, present?'ok':r.dropout_risk==='HIGH'?'err':'warn');
+    loadAlertBadge();
+    const students = await api('/students');
+    if (students) {
+      document.getElementById('attTb').innerHTML = students.map(s=>`<tr>
+        <td><strong>${s.name}</strong></td><td>Class ${s.class}</td>
+        <td>${abar(s.attendance_percentage)}${parseFloat(s.attendance_percentage).toFixed(1)}%</td>
+        <td>${bk(s.dropout_risk)}</td>
+        <td style="color:${s.attendance_percentage>75?'var(--green)':s.attendance_percentage>60?'var(--yellow)':'var(--red)'}">
+          ${s.attendance_percentage>75?'↑ Good':s.attendance_percentage>60?'→ Watch':'↓ Critical'}</td>
+      </tr>`).join('');
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// ALERTS
+// ═══════════════════════════════════════════════════
+async function renderAlerts() {
+  const alerts = await api('/alerts');
+  if (!alerts) return;
+  const open = alerts.filter(a=>a.status==='OPEN');
+  setContent(`
+    <div class="ph"><h1>Alert Center</h1><p>${open.length} open alerts</p></div>
+    <div class="sgrid">
+      <div class="sc re"><span class="sc-icon">🚨</span><div class="sclbl">Open Alerts</div><div class="scval">${open.length}</div></div>
+      <div class="sc am"><span class="sc-icon">📉</span><div class="sclbl">Dropout Alerts</div><div class="scval">${alerts.filter(a=>a.alert_type==='DROPOUT').length}</div></div>
+      <div class="sc pu"><span class="sc-icon">⚠️</span><div class="sclbl">Fraud Alerts</div><div class="scval">${alerts.filter(a=>a.alert_type==='FRAUD').length}</div></div>
+      <div class="sc gr"><span class="sc-icon">✅</span><div class="sclbl">Resolved</div><div class="scval">${alerts.filter(a=>a.status==='RESOLVED').length}</div></div>
+    </div>
+    <div class="tw"><div class="twh"><h3>All Alerts</h3></div>
+      <table><thead><tr><th>Student</th><th>Type</th><th>Severity</th><th>Message</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="altb">${altRows(alerts)}</tbody></table>
+    </div>
+  `);
+}
+function altRows(alerts) {
+  return alerts.map(a=>`<tr>
+    <td><strong>${a.student_name}</strong><br><span style="font-size:11px;color:var(--tx3)">Class ${a.class} · ${a.school_name||''}</span></td>
+    <td>${bk(a.alert_type)}</td><td>${bk(a.severity)}</td>
+    <td style="max-width:200px;font-size:12px;color:var(--tx2)">${a.message}</td>
+    <td style="font-family:var(--ffm);font-size:11px;color:var(--tx3)">${(a.created_at||'').split('T')[0]||a.created_at}</td>
+    <td>${bk(a.status)}</td>
+    <td>${a.status==='OPEN'?`<button class="btn btn-gh btn-xs" onclick="resolveAlert(${a.id})">Resolve</button>`:'—'}</td>
+  </tr>`).join('');
+}
+async function resolveAlert(id) {
+  const r = await api(`/alerts/${id}/resolve`,'PUT');
+  if (r) { toast('Alert resolved ✓','ok'); renderAlerts(); loadAlertBadge(); }
+}
+
+// ═══════════════════════════════════════════════════
+// MEALS
+// ═══════════════════════════════════════════════════
+async function renderMeals() {
+  const [meals, students] = await Promise.all([api('/meals'), api('/students')]);
+  if (!meals || !students) return;
+  const today = new Date().toISOString().split('T')[0];
+  setContent(`
+    <div class="ph"><h1>Meals & Fraud Detection</h1><p>Record meals — auto-detects mismatch with attendance</p></div>
+    <div class="card"><h3>📝 Record Meal</h3>
+      <div class="frow">
+        <div class="fg"><label>Student</label><select id="msel">${students.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
+        <div class="fg"><label>Date</label><input type="date" id="mdate" value="${today}"/></div>
+        <div class="fg"><label>Meals This Month</label><input type="number" id="mcnt" min="0" max="30" placeholder="e.g. 22" style="width:120px"/></div>
+        <button class="btn btn-or" onclick="recordMeal()">Record</button>
+      </div>
+      <div id="mealResult" style="margin-top:12px;font-size:13px"></div>
+    </div>
+    <div class="tw"><div class="twh"><h3>Meal Records</h3></div>
+      <table><thead><tr><th>Student</th><th>Date</th><th>Served</th><th>Att%</th><th>Expected</th><th>Fraud</th></tr></thead>
+      <tbody>${meals.map(m=>`<tr>
+        <td><strong>${m.student_name||m.student_id}</strong></td>
+        <td style="font-family:var(--ffm);font-size:11px;color:var(--tx3)">${m.date}</td>
+        <td>${m.meals_served}</td>
+        <td>${parseFloat(m.attendance_percentage||0).toFixed(1)}%</td>
+        <td>${Math.floor((m.attendance_percentage||0)/100*22)}</td>
+        <td>${m.fraud_flag?'<span class="badge bFRAUD">⚠ FRAUD</span>':bk('LOW')}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>
+  `);
+}
+async function recordMeal() {
+  const sid = parseInt(document.getElementById('msel').value);
+  const date = document.getElementById('mdate').value;
+  const cnt = parseInt(document.getElementById('mcnt').value);
+  if (!date || isNaN(cnt)) { toast('Fill all fields','warn'); return; }
+  const r = await api('/meals','POST',{student_id:sid,date,meals_served:cnt});
+  if (r) {
+    const msg = r.fraud_detected ? `⚠️ FRAUD DETECTED! ${cnt} meals vs ${r.expected} expected.` : `✓ Meal recorded. ${cnt} meals (expected ~${r.expected})`;
+    document.getElementById('mealResult').innerHTML = `<span style="color:${r.fraud_detected?'var(--red)':'var(--green)'}">${msg}</span>`;
+    toast(msg, r.fraud_detected?'err':'ok');
+    if (r.fraud_detected) loadAlertBadge();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// WHATSAPP (SIMULATED)
+// ═══════════════════════════════════════════════════
+async function renderWhatsApp() {
+  const [alerts, students] = await Promise.all([api('/alerts?status=OPEN'), api('/students')]);
+  const open = alerts || [];
+  setContent(`
+    <div class="ph"><h1>WhatsApp Parent Alerts</h1><p>Simulated — connect Twilio API for real SMS/WhatsApp delivery</p></div>
+    <div class="g2">
+      <div class="wa-wrap">
+        <div class="wa-panel">
+          <div class="wa-head"><span class="wi">💬</span><div><div class="wt">TGVVK Alert Bot</div><div class="ws">Official · ${open.length} pending</div></div></div>
+          <div class="wa-body" id="wabody">
+            ${open.length ? open.slice(0,5).map(a=>`<div class="wa-msg">
+              <div class="wa-from">🏫 TGVVK System</div>
+              <div class="wa-txt"><strong>${a.student_name}</strong> (Class ${a.class})<br>${a.message}</div>
+              <div class="wa-time">${(a.created_at||'').split('T')[0]||'Today'} · Pending ⏳</div>
+            </div>`).join('') : '<div style="text-align:center;padding:40px;color:rgba(255,255,255,.2)">✅ No pending alerts</div>'}
+          </div>
+          <div class="wa-acts">${open.slice(0,4).map(a=>`<button class="wa-done" id="waBtn${a.id}" onclick="waDone(${a.id},'${a.student_name}')">✓ ${a.student_name.split(' ')[0]}</button>`).join('')}</div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><h3>📲 Send Custom Alert</h3>
+          <div class="fg" style="margin-bottom:12px"><label>Student</label><select id="wasel">${(students||[]).map(s=>`<option value="${s.id}">${s.name}</option>`).join('')}</select></div>
+          <div class="fg" style="margin-bottom:12px"><label>Message</label><textarea id="wamsg" style="width:100%;padding:10px 12px;background:var(--bg3);border:1px solid var(--bdr2);border-radius:10px;color:var(--tx);font-size:13px;font-family:var(--ff);height:80px;resize:none" placeholder="Type message…"></textarea></div>
+          <button class="btn btn-gr" onclick="sendCustomWA()">📤 Send Alert</button>
+        </div>
+        <div class="card"><h3>📊 Alert Stats</h3>
+          <div style="font-size:13px;color:var(--tx2);margin-bottom:8px">Open: <strong style="color:var(--red)">${open.length}</strong></div>
+          <div style="font-size:13px;color:var(--tx2)">Resolved: <strong style="color:var(--green)">${(alerts||[]).length - open.length}</strong></div>
+          <div style="margin-top:12px;padding:10px;background:var(--yellowD);border-radius:10px;font-size:12px;color:var(--yellow)">⚠️ WhatsApp requires Twilio API key. Configure in .env to enable real delivery.</div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+async function waDone(id, name) {
+  const r = await api(`/alerts/${id}/resolve`,'PUT');
+  if (r) {
+    const btn = document.getElementById('waBtn'+id);
+    if (btn) { btn.textContent='✓ Done'; btn.className='wa-done done'; btn.disabled=true; }
+    toast(`Alert for ${name} resolved`,'ok'); loadAlertBadge();
+  }
+}
+function sendCustomWA() {
+  const msg = document.getElementById('wamsg').value;
+  if (!msg.trim()) { toast('Enter a message','warn'); return; }
+  toast('Simulated — connect Twilio for real delivery','info');
+  document.getElementById('wamsg').value = '';
+}
+
+// ═══════════════════════════════════════════════════
+// VIDEOS
+// ═══════════════════════════════════════════════════
+async function renderVideos() {
+  let classLevel = null;
+  if (ROLE==='student' && USER?.student_id) {
+    const st = await api(`/students/${USER.student_id}`);
+    if (st) classLevel = parseInt(st.class);
+  }
+  const content = await api(`/knowledge/content${classLevel?`?class_level=${classLevel}`:''}`);
+  if (!content) return;
+  const bySubj = {};
+  content.forEach(c => { if (!bySubj[c.subject]) bySubj[c.subject]=[]; bySubj[c.subject].push(c); });
+  let html = `<div class="ph"><h1>Video Lessons</h1><p>${content.length} videos — click to watch in embedded player</p></div>`;
+  Object.entries(bySubj).forEach(([subj, vids]) => {
+    html += `<div style="margin-bottom:32px">
+      <h3 style="font-size:15px;font-weight:700;margin-bottom:14px;letter-spacing:-.2px">${subj} <span style="font-size:12px;color:var(--tx3);font-weight:400">${vids.length} videos</span></h3>
+      <div class="vid-grid">${vids.map(v=>`
+        <div class="vcard" onclick="openVideo('${v.id}','${v.youtube_id}','${v.topic.replace(/'/g,"\\'")}','${v.subject}','${v.difficulty}','${v.duration_min}min')">
+          <div class="vthumb">
+            ${v.youtube_id?`<img src="https://img.youtube.com/vi/${v.youtube_id}/mqdefault.jpg" onload="this.classList.add('loaded')" alt="${v.topic}" loading="lazy"/>`:''}
+            <span style="${v.youtube_id?'display:none':'font-size:44px'}">${v.thumbnail_emoji||'📚'}</span>
+            <div class="vplay-ov"><div class="vplay-btn">▶</div></div>
+          </div>
+          <div class="vinfo">
+            <div class="vtitle">${v.topic}</div>
+            <div class="vsub">${v.subject} · ${v.language}</div>
+            <div class="vdur">⏱ ${v.duration_min} min · <span style="color:${v.difficulty==='basic'?'var(--green)':v.difficulty==='medium'?'var(--yellow)':'var(--red)'}">${v.difficulty}</span></div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  });
+  setContent(html);
+}
+function openVideo(contentId, youtubeId, title, subject, difficulty, duration) {
+  if (!youtubeId) { toast('No video for this item','warn'); return; }
+  currentVideoId = contentId; currentVideoStudentId = USER?.student_id||null;
+  document.getElementById('modalTitle').textContent = `📺 ${title}`;
+  document.getElementById('modalVTitle').textContent = title;
+  document.getElementById('modalVSub').textContent = `${subject} · ${difficulty} · ${duration}`;
+  document.getElementById('ytFrame').src = `https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`;
+  document.getElementById('videoModal').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('ytFrame').src = '';
+  currentVideoId = null;
+}
+async function markVideoWatched() {
+  if (!currentVideoId || !currentVideoStudentId) { toast('Login as student to earn XP','info'); return; }
+  const r = await api('/knowledge/history','POST',{
+    student_id: currentVideoStudentId, content_id: currentVideoId,
+    subject:'General', topic: document.getElementById('modalVTitle').textContent, completed:true
+  });
+  if (r) { toast(`✅ +${r.xp_earned} XP earned!`,'ok'); closeModal(); }
+}
+document.getElementById('videoModal').addEventListener('click', e => { if (e.target===document.getElementById('videoModal')) closeModal(); });
+
+// ═══════════════════════════════════════════════════
+// AGENTS
+// ═══════════════════════════════════════════════════
+async function renderAgents() {
+  const students = await api('/students');
+  if (!students) return;
+  setContent(`
+    <div class="ph"><h1>AI Agents</h1><p>6-agent pipeline — AttendanceAgent → DropoutAgent → KnowledgeAgent → PredictionAgent → AlertAgent → ReportAgent</p></div>
+    <div class="g2">
+      <div class="agent-panel">
+        <div class="agent-tag agt-k">🧠 Student Pipeline</div>
+        <h3 style="font-size:14px;margin-bottom:14px">Run full 6-agent pipeline for a student</h3>
+        <div class="fg" style="margin-bottom:14px"><label>Select Student</label>
+          <select id="agSel">${students.map(s=>`<option value="${s.id}">${s.name} (Class ${s.class} · ${s.dropout_risk} risk)</option>`).join('')}</select>
+        </div>
+        <button class="btn btn-bl" onclick="runAgent()">▶ Run Pipeline</button>
+        <div style="margin-top:16px">
+          <div class="dots" id="agDots" style="display:none"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Agents running…</span></div>
+          <div class="agent-out" id="agOut">Select a student and click Run. All 6 agents will execute and return the full analysis.</div>
+        </div>
+      </div>
+      <div class="agent-panel">
+        <div class="agent-tag agt-p">🔮 Batch Pipeline</div>
+        <h3 style="font-size:14px;margin-bottom:14px">Run agents for all students at once</h3>
+        <button class="btn btn-pu" onclick="runBatch()">▶ Run Batch — All ${students.length} Students</button>
+        <div style="margin-top:16px">
+          <div class="dots" id="batchDots" style="display:none"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Processing all students…</span></div>
+          <div class="agent-out" id="batchOut">Click to run full pipeline for all students simultaneously.</div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+async function runAgent() {
+  const sid = document.getElementById('agSel').value;
+  document.getElementById('agDots').style.display='flex'; document.getElementById('agOut').textContent='';
+  const r = await api(`/agents/run/${sid}`,'POST');
+  document.getElementById('agDots').style.display='none';
+  if (r) {
+    document.getElementById('agOut').textContent = `PIPELINE RESULT
+━━━━━━━━━━━━━━━━━━━━━━━━
+Student:     ${r.student_name}
+Attendance:  ${r.attendance_percentage}%
+Risk Level:  ${r.dropout_risk}
+Avg Score:   ${r.avg_score}%
+Weak Areas:  ${(r.weak_subjects||[]).join(', ')||'None'}
+Dropout Prob:${r.dropout_probability}%
+Forecast:    ${r.thirty_day_forecast||'—'}
+Alert:       ${r.alert_created?'✅ Created':'No new alert'}
+━━━━━━━━━━━━━━━━━━━━━━━━
+Agents Run: ${(r.agents_run||[]).join(' → ')}`;
+    toast('Pipeline complete','ok'); loadAlertBadge();
+  }
+}
+async function runBatch() {
+  document.getElementById('batchDots').style.display='flex'; document.getElementById('batchOut').textContent='';
+  const r = await api('/agents/batch','POST');
+  document.getElementById('batchDots').style.display='none';
+  if (r) {
+    document.getElementById('batchOut').textContent = `BATCH RESULT\n━━━━━━━━━━━━━━━━━━━━━━━━\nProcessed: ${r.processed} students\nHigh Risk: ${r.high_risk_count}\nStatus:    ${r.status}\n\n${r.results.map(s=>`• ${s.student_name}: ${s.dropout_risk} risk (${s.attendance_percentage}% att, ${s.dropout_probability}% dropout)`).join('\n')}`;
+    toast(`Batch complete — ${r.processed} students`,'ok');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// PREDICTIONS
+// ═══════════════════════════════════════════════════
+async function renderPredictions() {
+  const r = await api('/agents/batch','POST');
+  if (!r) return;
+  setContent(`
+    <div class="ph"><h1>Dropout Predictions</h1><p>30-day probability computed by AI Prediction Agent</p></div>
+    <div class="pred-cards">
+      ${r.results.map(s=>{
+        const prob=s.dropout_probability||0;
+        const color=prob>70?'var(--red)':prob>40?'var(--yellow)':'var(--green)';
+        const grad=`conic-gradient(${color} ${prob*3.6}deg, var(--bg4) ${prob*3.6}deg)`;
+        const note=prob>70?'🚨 Home visit urgently':prob>40?'⚠️ Monitor closely':'✅ On track';
+        return `<div class="pred-card">
+          <div class="pred-ring" style="background:${grad}"><span class="pred-pct" style="color:${color}">${prob}%</span></div>
+          <div class="pred-name">${s.student_name||'Student'}</div>
+          <div class="pred-note" style="color:${color}">${note}</div>
+          <div style="margin-top:5px;font-size:10px;color:var(--tx3)">${s.dropout_risk} risk · ${s.attendance_percentage}% att</div>
+        </div>`;
+      }).join('')}
+    </div>
+    <div class="card" style="margin-top:18px"><h3>📐 Prediction Formula</h3>
+      <code style="font-size:12px;color:var(--tx2);line-height:2;display:block;font-family:var(--ffm)">
+        Probability = (100 − Attendance) × 0.40 + (100 − AvgScore) × 0.30 + OpenAlerts × 10 × 0.15 + FraudFlag × 15<br>
+        <span style="color:var(--red)">&gt;70% → 🚨 Home visit required</span><br>
+        <span style="color:var(--yellow)">40–70% → ⚠️ Parent contact this week</span><br>
+        <span style="color:var(--green)">&lt;40% → ✅ Standard monitoring</span>
+      </code>
+    </div>
+  `);
+}
+
+// ═══════════════════════════════════════════════════
+// REPORTS
+// ═══════════════════════════════════════════════════
+async function renderReports() {
+  const [sum, dist, school] = await Promise.all([api('/reports/summary'), api('/reports/district'), api('/reports/school')]);
+  if (!sum) return;
+  const { total_students:tot, dropout_risk:dr, open_alerts:oa, fraud_alerts:fa, avg_attendance:avg } = sum;
+  setContent(`
+    <div class="ph"><h1>Analytics</h1><p>School → District → State aggregation</p></div>
+    <div class="sgrid">
+      <div class="sc or"><span class="sc-icon">🧑‍🎓</span><div class="sclbl">Total</div><div class="scval">${tot}</div></div>
+      <div class="sc re"><span class="sc-icon">⚠️</span><div class="sclbl">High Risk</div><div class="scval">${dr.HIGH}</div></div>
+      <div class="sc am"><span class="sc-icon">📊</span><div class="sclbl">Avg Attendance</div><div class="scval">${avg}%</div></div>
+      <div class="sc pu"><span class="sc-icon">🍱</span><div class="sclbl">Fraud Alerts</div><div class="scval">${fa}</div></div>
+      <div class="sc gr"><span class="sc-icon">🚨</span><div class="sclbl">Open Alerts</div><div class="scval">${oa}</div></div>
+    </div>
+    <div class="g2">
+      <div class="cchart"><h3>Risk Distribution</h3><canvas id="rRisk"></canvas></div>
+      <div class="cchart"><h3>Alert Breakdown</h3><canvas id="rAlerts"></canvas></div>
+    </div>
+    <div class="tw" style="margin-bottom:18px"><div class="twh"><h3>School Summary</h3></div>
+      <table><thead><tr><th>School</th><th>District</th><th>Students</th><th>Avg Attendance</th><th>High Risk</th></tr></thead>
+      <tbody>${(school||[]).map(s=>`<tr>
+        <td><strong>${s.name}</strong></td><td><span style="color:var(--tx3)">${s.district}</span></td>
+        <td>${s.students}</td><td>${abar(s.avg_att||0)}${s.avg_att}%</td>
+        <td style="color:${s.high_risk>0?'var(--red)':'var(--green)'}">${s.high_risk}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>
+    <div class="tw"><div class="twh"><h3>District Summary</h3></div>
+      <table><thead><tr><th>District</th><th>Students</th><th>Avg Attendance</th><th>High Risk</th><th>Medium Risk</th></tr></thead>
+      <tbody>${(dist||[]).map(d=>`<tr>
+        <td><strong>${d.district}</strong></td><td>${d.students}</td>
+        <td>${abar(d.avg_att||0)}${d.avg_att}%</td>
+        <td style="color:var(--red)">${d.high_risk}</td>
+        <td style="color:var(--yellow)">${d.medium_risk}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>
+  `);
+  setTimeout(()=>{
+    ch('rRisk','doughnut',{labels:['High','Medium','Low'],datasets:[{data:[dr.HIGH,dr.MEDIUM,dr.LOW],backgroundColor:['#FF3B30','#FF9500','#34C759'],borderWidth:0,borderRadius:4}]},{cutout:'65%'});
+    ch('rAlerts','pie',{labels:['Dropout','Fraud','Resolved'],datasets:[{data:[oa-fa,fa,tot-oa],backgroundColor:['#FF9500','#AF52DE','#34C759'],borderWidth:0}]},{});
+  },150);
+}
+
+// ═══════════════════════════════════════════════════
+// DISTRICTS
+// ═══════════════════════════════════════════════════
+async function renderDistricts() {
+  const dist = await api('/reports/district');
+  if (!dist) return;
+  setContent(`
+    <div class="ph"><h1>District Overview</h1><p>Aggregated data by district</p></div>
+    <div class="g3">${dist.map(d=>`
+      <div class="card">
+        <div style="font-size:18px;font-weight:700;margin-bottom:14px;letter-spacing:-.3px">📍 ${d.district}</div>
+        <div style="font-size:13px;margin-bottom:8px;color:var(--tx2)">Students: <strong style="color:var(--tx)">${d.students}</strong></div>
+        <div style="font-size:13px;margin-bottom:8px;color:var(--tx2)">Avg Attendance: <strong style="color:${d.avg_att>70?'var(--green)':'var(--red)'}">${d.avg_att}%</strong></div>
+        <div style="font-size:13px;margin-bottom:8px;color:var(--tx2)">High Risk: <strong style="color:var(--red)">${d.high_risk}</strong></div>
+        <div class="abar" style="width:100%;margin-top:12px"><div class="abarF" style="width:${d.avg_att}%;background:${d.avg_att>70?'var(--green)':'var(--red)'}"></div></div>
+      </div>`).join('')}
+    </div>
+    <div class="card" style="text-align:center;padding:40px;color:var(--tx3)">
+      🗺️ Interactive Leaflet.js map — add in next phase with school GPS coordinates from backend
+    </div>
+  `);
+}
+
+// ═══════════════════════════════════════════════════
+// STUDENT PORTALS
+// ═══════════════════════════════════════════════════
+async function renderStudentHome() {
+  if (!USER?.student_id) { setContent('<div class="ph"><h1>Student Portal</h1><p>Login as a student to see this.</p></div>'); return; }
+  const [st, xp] = await Promise.all([api(`/students/${USER.student_id}`), api(`/knowledge/xp/${USER.student_id}`)]);
+  if (!st) return;
+  const cls = parseInt(st.class);
+  if (cls <= 3) {
+    document.getElementById('content').innerHTML = `
+      <div class="kids-wrap">
+        <div class="kd-head">
+          <div class="kd-title">నమస్కారం ${st.name.split(' ')[0]}! 🌟</div>
+          <div class="kd-sub">Class ${st.class} · ${st.attendance_percentage}% attendance · ${xp?.total_xp||0} stars</div>
+        </div>
+        <div style="max-width:860px;margin:0 auto">
+          <div style="font-size:15px;font-weight:600;color:rgba(255,255,255,.6);margin-bottom:16px;text-align:center">📚 What do you want to learn today?</div>
+          <div class="kd-grid">
+            <div class="kd-card k1" onclick="showPage('videos',null)"><span class="kd-icon">🔢</span><div class="kd-name">Maths</div><div class="kd-sub2">Numbers & Fun</div></div>
+            <div class="kd-card k2" onclick="showPage('videos',null)"><span class="kd-icon">📝</span><div class="kd-name">Telugu</div><div class="kd-sub2">Aksharalu</div></div>
+            <div class="kd-card k3" onclick="showPage('videos',null)"><span class="kd-icon">🔤</span><div class="kd-name">English</div><div class="kd-sub2">ABCD Songs</div></div>
+            <div class="kd-card k4" onclick="showPage('videos',null)"><span class="kd-icon">🌿</span><div class="kd-name">EVS</div><div class="kd-sub2">Plants & Animals</div></div>
+            <div class="kd-card k5" onclick="toast('Stories coming soon!','info')"><span class="kd-icon">📖</span><div class="kd-name">Stories</div><div class="kd-sub2">Panchatantra</div></div>
+            <div class="kd-card k6" onclick="showPage('ai_tutor',null)"><span class="kd-icon">🤖</span><div class="kd-name">AI Tutor</div><div class="kd-sub2">Ask questions!</div></div>
+          </div>
+          <div class="xp-section">
+            <div class="xp-val">⭐ ${xp?.total_xp||0} Stars</div>
+            <div class="xp-bar"><div class="xp-fill" style="width:${Math.min((xp?.total_xp||0)/2000*100,100)}%"></div></div>
+            <div style="font-size:11px;color:rgba(255,255,255,.3)">${xp?.total_xp||0}/2000 to Level ${(xp?.level||1)+1} · ${xp?.streak_days||0} day streak 🔥</div>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    await renderStudentDash();
+  }
+}
+
+async function renderStudentDash() {
+  if (!USER?.student_id) return;
+  const [st, scores, xp, recs] = await Promise.all([
+    api(`/students/${USER.student_id}`),
+    api(`/knowledge/scores/${USER.student_id}`),
+    api(`/knowledge/xp/${USER.student_id}`),
+    api(`/knowledge/recommend/${USER.student_id}`)
+  ]);
+  if (!st) return;
+  const subjMap = {};
+  (scores||[]).forEach(s=>{ if(!subjMap[s.subject]) subjMap[s.subject]=[]; subjMap[s.subject].push(s.score); });
+  const subjAvg = Object.entries(subjMap).map(([k,v])=>[k,Math.round(v.reduce((a,b)=>a+b,0)/v.length)]);
+  const avg = subjAvg.length ? Math.round(subjAvg.reduce((a,[,v])=>a+v,0)/subjAvg.length) : 0;
+  setContent(`
+    <div class="ph"><h1>My Dashboard</h1><p>Hello ${st.name}! Your academic overview</p></div>
+    <div class="sgrid">
+      <div class="sc or"><span class="sc-icon">📅</span><div class="sclbl">My Attendance</div><div class="scval">${st.attendance_percentage}%</div><div class="scsub">${st.attendance_percentage<75?'⚠ Improve':'✅ Good'}</div></div>
+      <div class="sc bl"><span class="sc-icon">📊</span><div class="sclbl">Avg Score</div><div class="scval">${avg}%</div></div>
+      <div class="sc am"><span class="sc-icon">⭐</span><div class="sclbl">XP Stars</div><div class="scval">${xp?.total_xp||0}</div><div class="scsub">Level ${xp?.level||1} · ${xp?.streak_days||0}🔥</div></div>
+      <div class="sc ${st.dropout_risk==='LOW'?'gr':st.dropout_risk==='MEDIUM'?'am':'re'}"><span class="sc-icon">${st.dropout_risk==='LOW'?'✅':'⚠️'}</span><div class="sclbl">Status</div><div class="scval">${st.dropout_risk}</div></div>
+    </div>
+    <div class="g2">
+      <div class="card"><h3>📚 Subject Performance</h3>
+        ${subjAvg.map(([subj,score])=>`<div class="sbrow">
+          <div class="sbrH"><span class="sbn">${subj}</span><span class="sbv" style="color:${score>=75?'var(--green)':score>=55?'var(--yellow)':'var(--red)'}">${score}%</span></div>
+          <div class="sbtrack"><div class="sbfill" style="width:${score}%;background:${score>=75?'var(--green)':score>=55?'var(--yellow)':'var(--red)'}"></div></div>
+        </div>`).join('')}
+      </div>
+      <div>
+        ${(recs?.weak_subjects||[]).length?`<div class="agent-panel" style="margin-bottom:16px">
+          <div class="agent-tag agt-k">🧠 AI Recommendation</div>
+          <div style="font-size:13px;color:var(--tx2)">Focus on <strong>${recs.weak_subjects[0]}</strong> — score ${recs.subject_scores?.[recs.weak_subjects[0]]}%. Watch video lessons and practice daily!</div>
+        </div>`:`<div class="card"><div style="text-align:center;padding:16px"><div style="font-size:32px">🏆</div><div style="font-size:14px;font-weight:600;margin-top:8px">All subjects above 65%!</div></div></div>`}
+        <div class="card"><h3>⭐ XP Progress</h3>
+          <div style="text-align:center;padding:8px 0"><div style="font-size:34px;font-weight:800;color:var(--yellow)">${xp?.total_xp||0}</div><div style="font-size:11px;color:var(--tx3)">Experience Points</div></div>
+          <div class="sbtrack" style="height:10px"><div class="sbfill" style="width:${Math.min((xp?.total_xp||0)/2000*100,100)}%;background:linear-gradient(90deg,var(--accent),var(--yellow))"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--tx3);margin-top:5px"><span>${xp?.total_xp||0} XP</span><span>2000 → Level ${(xp?.level||1)+1}</span></div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+async function renderProgress() {
+  if (!USER?.student_id) return;
+  const [xp, history, leaderboard] = await Promise.all([
+    api(`/knowledge/xp/${USER.student_id}`),
+    api(`/knowledge/history/${USER.student_id}`),
+    api('/knowledge/leaderboard')
+  ]);
+  setContent(`
+    <div class="ph"><h1>My Progress</h1><p>XP, history and leaderboard</p></div>
+    <div class="sgrid">
+      <div class="sc am"><span class="sc-icon">⭐</span><div class="sclbl">Total XP</div><div class="scval">${xp?.total_xp||0}</div></div>
+      <div class="sc bl"><span class="sc-icon">🏅</span><div class="sclbl">Level</div><div class="scval">${xp?.level||1}</div></div>
+      <div class="sc or"><span class="sc-icon">🔥</span><div class="sclbl">Day Streak</div><div class="scval">${xp?.streak_days||0}</div></div>
+      <div class="sc gr"><span class="sc-icon">📺</span><div class="sclbl">Videos</div><div class="scval">${(history||[]).length}</div></div>
+    </div>
+    <div class="g2">
+      <div class="tw"><div class="twh"><h3>🏆 Leaderboard</h3></div>
+        <table><thead><tr><th>Rank</th><th>Student</th><th>Class</th><th>XP</th><th>Level</th></tr></thead>
+        <tbody>${(leaderboard||[]).map((s,i)=>`<tr>
+          <td><strong>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</strong></td>
+          <td>${s.name}</td><td>Class ${s.class}</td>
+          <td style="color:var(--yellow);font-family:var(--ffm);font-weight:600">${s.total_xp}</td>
+          <td>${s.level}</td>
+        </tr>`).join('')}</tbody></table>
+      </div>
+      <div class="tw"><div class="twh"><h3>📺 Recent Activity</h3></div>
+        <table><thead><tr><th>Topic</th><th>Subject</th><th>XP</th><th>Date</th></tr></thead>
+        <tbody>${(history||[]).slice(0,10).map(h=>`<tr>
+          <td>${h.topic}</td><td>${h.subject}</td>
+          <td style="color:var(--yellow)">+${h.xp_earned}</td>
+          <td style="font-family:var(--ffm);font-size:11px;color:var(--tx3)">${(h.accessed_at||'').split('T')[0]||'—'}</td>
+        </tr>`).join()||'<tr><td colspan="4" style="text-align:center;color:var(--tx3);padding:24px">No activity yet — watch a video to earn XP! 📺</td></tr>'}</tbody></table>
+      </div>
+    </div>
+  `);
+}
+
+// ═══════════════════════════════════════════════════
+// AI TUTOR — REAL /tutor endpoint with fallback
+// ═══════════════════════════════════════════════════
+let tutorHistory = [];
+
+async function renderAITutor() {
+  tutorHistory = [];
+  const isLive = API_BASE && !DEMO_MODE;
+  setContent(`
+    <div class="ph">
+      <h1>AI Tutor</h1>
+      <p>${isLive ? '🟢 Connected to backend — live Claude AI responses' : '🟡 Demo mode — smart local responses. Set backend + ANTHROPIC_API_KEY for live AI.'}</p>
+    </div>
+    <div class="card" style="max-width:700px">
+      <h3>💬 Ask your AI Tutor</h3>
+      <div id="chatHist" style="background:var(--bg3);border:1px solid var(--bdr);border-radius:12px;padding:16px;min-height:200px;max-height:380px;overflow-y:auto;margin-bottom:14px">
+        <div class="tutor-msg">
+          <div class="tutor-ai">🤖 AI Tutor</div>
+          <div class="tutor-text">నమస్కారం! I'm your TGVVK AI Tutor. Ask me anything about your subjects — Maths, Telugu, English, Science, or Social Studies! I'll explain in simple language you can understand. 📚</div>
+          ${isLive?'<span class="tutor-powered">⚡ Claude AI</span>':'<span class="tutor-powered" style="background:var(--yellowD);color:var(--yellow)">⚡ Demo</span>'}
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-bottom:10px">
+        <input type="text" id="tutorQ" placeholder="Ask a question… e.g. What is photosynthesis?" style="flex:1;padding:10px 14px;background:var(--bg3);border:1px solid var(--bdr2);border-radius:10px;color:var(--tx);font-size:13px;font-family:var(--ff)"/>
+        <button class="btn btn-bl" onclick="askTutor()" id="askBtn">Ask →</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${['What is photosynthesis?','Explain fractions','Tell me about Telangana','What is the water cycle?','How do plants make food?','What is Newton\'s law?'].map(q=>`<button class="btn btn-gh btn-xs" onclick="document.getElementById('tutorQ').value='${q}';askTutor()">${q}</button>`).join('')}
+      </div>
+    </div>
+  `);
+  document.getElementById('tutorQ').addEventListener('keydown', e => { if (e.key === 'Enter') askTutor(); });
+}
+
+async function askTutor() {
+  const q = document.getElementById('tutorQ').value.trim();
+  if (!q) return;
+  const hist = document.getElementById('chatHist');
+  const btn = document.getElementById('askBtn');
+
+  hist.innerHTML += `<div class="tutor-msg"><div class="tutor-you">👤 You</div><div class="tutor-text">${q}</div></div>`;
+  hist.innerHTML += `<div id="tutorLoad" class="tutor-msg"><div class="tutor-ai">🤖 AI Tutor</div><div class="tutor-text" style="color:var(--tx3)"><div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><span>Thinking…</span></div></div></div>`;
+  hist.scrollTop = hist.scrollHeight;
+  btn.disabled = true;
+  document.getElementById('tutorQ').value = '';
+
+  // Call /tutor endpoint (works in demo mode via mockApi, and with real backend)
+  const r = await api('/tutor', 'POST', {
+    question: q,
+    student_id: USER?.student_id || null
+  });
+
+  const ans = r?.answer || 'Sorry, I couldn\'t get an answer right now. Try again or check your backend connection.';
+  const powered = r?.ai_powered;
+  const model = r?.model || 'unknown';
+
+  document.getElementById('tutorLoad').outerHTML = `
+    <div class="tutor-msg">
+      <div class="tutor-ai">🤖 AI Tutor</div>
+      <div class="tutor-text">${ans.replace(/\n/g,'<br>')}</div>
+      ${powered ? `<span class="tutor-powered">⚡ Claude ${model}</span>` : `<span class="tutor-powered" style="background:var(--yellowD);color:var(--yellow)">⚡ Smart fallback</span>`}
+    </div>`;
+  hist.scrollTop = hist.scrollHeight;
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>

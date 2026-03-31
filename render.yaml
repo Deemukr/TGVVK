@@ -1,0 +1,25 @@
+# ═══════════════════════════════════════════════════════════════
+# render.yaml — Render deployment config
+# Commit this file to your repo root.
+# Render will auto-detect it and configure the service.
+# ═══════════════════════════════════════════════════════════════
+
+services:
+  - type: web
+    name: tgvvk-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DB_PATH
+        value: /tmp/tgvvk.db
+      - key: SECRET_KEY
+        generateValue: true        # Render auto-generates a secure value
+      - key: ANTHROPIC_API_KEY
+        sync: false                # You fill this in Render dashboard manually
+      - key: ALLOWED_ORIGINS
+        sync: false                # Fill with your Netlify URL after deploy
+    healthCheckPath: /health
