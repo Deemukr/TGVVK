@@ -144,7 +144,7 @@ cp .env.example .env
 # Edit .env — add your SECRET_KEY and ANTHROPIC_API_KEY
 
 # 5. Start server
-uvicorn main:app --reload --port 8000
+uvicorn main:app --reload --port 8003
 
 # 6. Open frontend
 # Open frontend/index.html in browser
@@ -190,4 +190,3 @@ Probability = (100 − Attendance%) × 0.40
 40–70% →  ⚠️  Schedule parent contact this week
 < 40%  →  ✅  Standard monitoring
 ```
-# TGVVK
